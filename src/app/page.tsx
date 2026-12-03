@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import Emblem from "@/components/Emblem";
+import Logo from "@/components/Logo";
 import Highway from "@/components/Highway";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
@@ -19,7 +20,7 @@ export default function Home() {
         </div>
 
         <div className="mx-auto flex min-h-[86vh] max-w-5xl flex-col items-center justify-center px-5 pb-14 pt-8 text-center sm:pb-20 sm:pt-20">
-          <Emblem uid="hero-badge" className="h-32 w-32 sm:h-60 sm:w-60" />
+          <Logo className="h-32 w-32 object-contain drop-shadow-[0_0_28px_rgba(31,123,255,0.5)] sm:h-60 sm:w-60" priority />
 
           <h1 className="display lit mt-6 text-[2.45rem] leading-[0.95] sm:mt-9 sm:text-7xl">
             A call to holiness.
@@ -144,17 +145,27 @@ export default function Home() {
             <a
               href={church.youtube}
               rel="noreferrer"
-              className="panel group block px-7 py-9 transition-colors hover:border-[rgba(111,211,255,0.45)]"
+              className="panel group block overflow-hidden transition-colors hover:border-[rgba(111,211,255,0.45)]"
               data-reveal="1"
             >
-              <p className="display text-3xl text-bone">Remnant 116</p>
-              <p className="mt-4 leading-relaxed text-dim">
-                Our podcast, on YouTube. Longer conversation about holiness, the Word and the life
-                set apart.
-              </p>
-              <p className="carved mt-6 text-[0.6rem] text-flame-bright group-hover:text-bone">
-                Listen on YouTube →
-              </p>
+              <Image
+                src="/photos/remnant-podcast.jpg"
+                alt="The Remnant 116 podcast hosts in conversation"
+                width={1280}
+                height={430}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="aspect-[16/7] w-full object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
+              />
+              <div className="px-7 py-7">
+                <p className="display text-3xl text-bone">Remnant 116</p>
+                <p className="mt-4 leading-relaxed text-dim">
+                  Our podcast, on YouTube. Longer conversation about holiness, the Word and the life
+                  set apart.
+                </p>
+                <p className="carved mt-6 text-[0.6rem] text-flame-bright group-hover:text-bone">
+                  Listen on YouTube →
+                </p>
+              </div>
             </a>
           </div>
         </div>

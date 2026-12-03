@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Emblem from "./Emblem";
+import Logo from "./Logo";
 import Phone from "./Phone";
 import { church, gathering, nav } from "@/lib/site";
 import { fmtTime } from "@/lib/schedule";
@@ -17,7 +17,7 @@ export default function Footer() {
     <footer className="relative border-t border-[var(--hair)] bg-[#04060c] px-5 py-14">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-[auto_1fr_auto]">
         <div className="flex items-start gap-4">
-          <Emblem uid="ftr" compact className="h-14 w-14 shrink-0" />
+          <Logo className="h-14 w-14 shrink-0 object-contain" />
           <div>
             <p className="display text-2xl text-bone">1:16 Church</p>
             <p className="carved mt-2 text-[0.62rem] text-dim">

@@ -2,8 +2,9 @@
 
 Website concept for **1:16 Church** ("116"), a new ministry in Henderson, NC 27536.
 Built December 2026. They have no previous website; everything here comes from their own
-Facebook page (`facebook.com/116Holiness`), their Linktree (`linktr.ee/116holiness`) and
-their YouTube podcast (`@remnant116`).
+Facebook page (`facebook.com/116Holiness`), their Linktree (`linktr.ee/116holiness`),
+TikTok (`@116.holiness`) and their YouTube channel (`@remnant116`, now branded
+`@116Holiness`).
 
 Preview: https://116church.elijahdesent.com (hidden from search engines; see "Going live").
 
@@ -16,11 +17,11 @@ and their Linktree bio says "Walking the Highway of Holiness," quoting Isaiah 35
 So the site **is** that road:
 
 - `src/components/Highway.tsx` draws it — asphalt running away to a lit horizon with their
-  blue flame standing up both shoulders. It is the hero of the home page and of `/visit`.
-  All vector; no photographs, because there are none of this church online yet.
-- `src/components/Emblem.tsx` is their badge **redrawn as clean vector** — same words, same
-  flame, same road out of the Book. Pass each copy its own `uid` (two inline SVGs on one page
-  need different gradient ids). `compact` drops the ring lettering for small sizes.
+  blue flame standing up both shoulders. It remains the illustrated home-page hero, while
+  `/visit` now uses authentic Bible-study footage from the church’s Facebook page.
+- `public/photos/logo.webp` is their real profile badge, downloaded from their official
+  Facebook page. `src/components/Logo.tsx` renders that exact artwork in the header, hero,
+  About page and footer. Do not replace it with the older vector interpretation.
 - `src/components/Mile.tsx` carries the road on between sections, so the page keeps moving
   down the highway.
 
@@ -52,7 +53,7 @@ Colours in `src/app/globals.css` are sampled off the logo: near-black `#05070d`,
 | Pastors’ names (blank right now, on purpose) | `pastor` in `src/lib/site.ts` — fill it in and the About page shows it by itself |
 | The two verses | `verses` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
-| Photos, when you have some | `public/photos/`. Alt text sits beside each image where it is used |
+| Logo and authentic photos | `public/photos/`. Alt text sits beside each image where it is used |
 
 ### Adding the next Bible Study
 
@@ -92,9 +93,10 @@ time. Dates go in `events` instead.
    site names nobody and has no leadership section.
 5. **The phone number** (919) 482-1890 is Eli’s CRM record for them, shown on `/contact` as
    "call or text". If it’s a personal cell they don’t want published, delete `church.phoneB64`.
-6. **Photos.** There is not one real photograph of this church, its people or its room online —
-   it is weeks old. Everything here is drawn from their own logo and type. The moment they send
-   photos, they belong in the hero, on `/visit` and on `/about`.
+6. **Photos.** The site uses real imagery from their official social accounts: a Bible-study
+   video still from Facebook and the Remnant 116 podcast hosts from YouTube. Ask the church to
+   confirm names before identifying anyone in copy, and replace social-video stills with their
+   preferred originals whenever they provide them.
 7. **Giving.** Both links were checked and both open: Cash App `$116Holiness` and a Square
    checkout page. Confirm the Square page is the one they want people to land on.
 

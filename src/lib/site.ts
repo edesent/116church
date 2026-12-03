@@ -5,8 +5,10 @@
  * Sources for 1:16 Church, Henderson NC (checked 3 December 2026):
  *  - their Facebook page  facebook.com/116Holiness  (intro, posts, photos, logo)
  *  - their Linktree       linktr.ee/116holiness     (bio, giving links, socials)
- *  - their YouTube        youtube.com/@remnant116   (the Remnant116 podcast)
+ *  - their TikTok        tiktok.com/@116.holiness  (branding and profile identity)
+ *  - their YouTube       youtube.com/@remnant116   (the Remnant 116 podcast and real imagery)
  *  - Eli's CRM note       (Henderson NC 27536, phone, "every other Saturday 6pm")
+ * Authentic photos in public/photos come from those official Facebook and YouTube pages.
  * Nothing on this site comes from anywhere else. Blanks below are blanks on
  * purpose — see "Confirm with the church" in README.md.
  */

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Highway from "@/components/Highway";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
 import Phone from "@/components/Phone";
@@ -32,8 +32,15 @@ export default function Visit() {
     <>
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <Highway uid="visit" className="h-full w-full" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_55%,rgba(3,6,13,0.88),rgba(3,6,13,0.55)_60%,rgba(3,6,13,0.2))]" />
+          <Image
+            src="/photos/bible-study-room.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,6,13,0.92),rgba(3,6,13,0.62)_50%,rgba(3,6,13,0.82))]" />
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#05070d]" />
         </div>
         <div className="mx-auto flex min-h-[52vh] max-w-4xl flex-col justify-center px-5 pb-20 pt-16 text-center sm:pt-24">
@@ -41,6 +48,9 @@ export default function Visit() {
           <h1 className="display lit mt-5 text-5xl sm:text-7xl">Bible Study</h1>
           <p className="time mt-6 text-xl text-bone sm:text-2xl">
             {gathering.rule} · {fmtTime(gathering.time24)} · {gathering.where}
+          </p>
+          <p className="mx-auto mt-5 max-w-xl text-sm text-ink/75">
+            A real Bible-study gathering shared by 1:16 on Facebook.
           </p>
         </div>
       </section>

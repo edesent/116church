@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Emblem from "@/components/Emblem";
+import Logo from "@/components/Logo";
 import Mile from "@/components/Mile";
 import { church, pastor, verses } from "@/lib/site";
 
@@ -27,7 +28,7 @@ export default function About() {
       <section className="px-5 py-12">
         <div className="mx-auto grid max-w-5xl items-center gap-10 sm:grid-cols-[1fr_1.15fr]">
           <div className="flex justify-center" data-reveal="0">
-            <Emblem uid="about-badge" className="h-52 w-52 sm:h-64 sm:w-64" />
+            <Logo className="h-52 w-52 object-contain drop-shadow-[0_0_28px_rgba(31,123,255,0.42)] sm:h-64 sm:w-64" />
           </div>
           <div data-reveal="1">
             <p className="carved text-[0.62rem] text-flame-bright">{verses.name.ref}</p>
@@ -68,29 +69,44 @@ export default function About() {
 
       {/* who we are with */}
       <section className="px-5 py-12">
-        <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">
-          <div className="panel px-7 py-9" data-reveal="0">
-            <p className="carved text-[0.6rem] text-flame-bright">Our people</p>
-            <h2 className="display mt-4 text-3xl text-bone">A new church</h2>
-            <p className="mt-4 leading-relaxed text-dim">
-              1:16 was started by a husband and wife in {church.city}, {church.stateCode}. We are
-              new, we meet for Bible study, and we are not pretending to be bigger than we are.
-            </p>
-            {pastor.name ? (
-              <p className="mt-4 leading-relaxed text-bone">
-                {pastor.styled || pastor.title} {pastor.name}
+        <div className="mx-auto max-w-5xl">
+          <figure className="panel mb-5 overflow-hidden" data-reveal="0">
+            <Image
+              src="/photos/remnant-podcast.jpg"
+              alt="The Remnant 116 podcast hosts in conversation"
+              width={1280}
+              height={430}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="aspect-[16/6] w-full object-cover object-top grayscale"
+            />
+            <figcaption className="px-5 py-3 text-sm text-dim">
+              Remnant 116 — real conversations from the church’s official YouTube channel.
+            </figcaption>
+          </figure>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="panel px-7 py-9" data-reveal="0">
+              <p className="carved text-[0.6rem] text-flame-bright">Our people</p>
+              <h2 className="display mt-4 text-3xl text-bone">A new church</h2>
+              <p className="mt-4 leading-relaxed text-dim">
+                1:16 was started by a husband and wife in {church.city}, {church.stateCode}. We are
+                new, we meet for Bible study, and we are not pretending to be bigger than we are.
               </p>
-            ) : null}
-          </div>
+              {pastor.name ? (
+                <p className="mt-4 leading-relaxed text-bone">
+                  {pastor.styled || pastor.title} {pastor.name}
+                </p>
+              ) : null}
+            </div>
 
-          <div className="panel px-7 py-9" data-reveal="1">
-            <p className="carved text-[0.6rem] text-flame-bright">Our covering</p>
-            <h2 className="display mt-4 text-3xl text-bone">{church.affiliate.name}</h2>
-            <p className="mt-4 leading-relaxed text-dim">
-              We are affiliates of {church.affiliate.name} in {church.affiliate.place}. One kingdom,
-              two states, one mission — from Texas to North Carolina. We are not building an empire;
-              we are advancing the Kingdom.
-            </p>
+            <div className="panel px-7 py-9" data-reveal="1">
+              <p className="carved text-[0.6rem] text-flame-bright">Our covering</p>
+              <h2 className="display mt-4 text-3xl text-bone">{church.affiliate.name}</h2>
+              <p className="mt-4 leading-relaxed text-dim">
+                We are affiliates of {church.affiliate.name} in {church.affiliate.place}. One kingdom,
+                two states, one mission — from Texas to North Carolina. We are not building an empire;
+                we are advancing the Kingdom.
+              </p>
+            </div>
           </div>
         </div>
       </section>
