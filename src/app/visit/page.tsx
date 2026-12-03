@@ -61,6 +61,49 @@ export default function Visit() {
 
       <Mile />
 
+      <section className="px-5 py-12">
+        <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_360px] lg:items-center">
+          <div data-reveal="0">
+            <p className="carved text-[0.62rem] text-flame-bright">From a recent study</p>
+            <h2 className="display lit mt-4 text-4xl sm:text-5xl">
+              Faith &amp; fire demands a shift
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/85">
+              Bible study at 1:16 is more than information. It is a call to let the Word change how
+              we live, how we love and how we follow Jesus.
+            </p>
+            <p className="mt-4 max-w-xl leading-relaxed text-dim">
+              Watch this real moment from a recent Saturday, then come experience the next one in
+              person or online.
+            </p>
+            <div className="mt-7">
+              <a
+                href="https://www.tiktok.com/@116.holiness/video/7711519012852632863"
+                className="btn btn-ghost text-sm"
+                rel="noreferrer"
+              >
+                Open on TikTok
+              </a>
+            </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-[360px]" data-reveal="1">
+            <div className="overflow-hidden rounded-[1.75rem] border border-[rgba(111,211,255,0.28)] bg-black shadow-[0_0_42px_rgba(31,123,255,0.18)]">
+              <iframe
+                src="https://www.tiktok.com/player/v1/7711519012852632863?embed_from=oembed&music_info=1&description=1&autoplay=0"
+                title="1:16 Church Bible study — Faith and Fire Demands a Shift"
+                className="aspect-[9/16] w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Mile />
+
       <section className="px-5 py-10">
         <div className="mx-auto max-w-4xl">
           <h2 className="display lit text-center text-4xl sm:text-5xl">What a night looks like</h2>
