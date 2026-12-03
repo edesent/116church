@@ -50,7 +50,6 @@ export const church = {
   youtube: "https://youtube.com/@remnant116",
   instagram: "https://www.instagram.com/116.holiness",
   tiktok: "https://www.tiktok.com/@116.holiness",
-  linktree: "https://linktr.ee/116holiness",
   /** From their Facebook intro: "Affiliate of Open Arms- Eagle Lake,TX". */
   affiliate: {
     name: "Open Arms",
@@ -66,12 +65,11 @@ export const church = {
  * Every place 1:16 posts, with the handle exactly as it appears there.
  * The footer, the Contact page and the Watch page all read this list.
  */
-export const socials: { id: "facebook" | "instagram" | "tiktok" | "youtube" | "linktree"; label: string; handle: string; href: string; what: string }[] = [
+export const socials: { id: "facebook" | "instagram" | "tiktok" | "youtube"; label: string; handle: string; href: string; what: string }[] = [
   { id: "facebook", label: "Facebook", handle: "116Holiness", href: church.facebook, what: "Bible Study dates and the online link" },
   { id: "instagram", label: "Instagram", handle: "@116.holiness", href: church.instagram, what: "Reels, baptisms and invitations" },
   { id: "tiktok", label: "TikTok", handle: "@116.holiness", href: church.tiktok, what: "Clips from Saturday night" },
   { id: "youtube", label: "YouTube", handle: "@116Holiness", href: church.youtube, what: "The Remnant 116 podcast" },
-  { id: "linktree", label: "Linktree", handle: "116holiness", href: church.linktree, what: "Every link in one place" },
 ];
 
 /**

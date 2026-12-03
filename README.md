@@ -49,7 +49,7 @@ Colours in `src/app/globals.css` are sampled off the logo: near-black `#05070d`,
 | The standing Bible Study line ("every other Saturday at 6:00 pm") | `gathering` in `src/lib/site.ts` |
 | **The next Bible Study date** | add it to `events` in `src/lib/site.ts` (see below) |
 | Online giving (Cash App tag, card link) | `giving` in `src/lib/site.ts` |
-| City, phone, Facebook, Instagram, TikTok, YouTube, Linktree | `church` in `src/lib/site.ts` |
+| City, phone, Facebook, Instagram, TikTok, YouTube | `church` in `src/lib/site.ts` |
 | Pastors’ names (blank right now, on purpose) | `pastor` in `src/lib/site.ts` — fill it in and the About page shows it by itself |
 | The two verses | `verses` in `src/lib/site.ts` |
 | **The Watch page** (podcast episodes, TikTok clips, Shorts, Instagram reels) | `media` in `src/lib/site.ts` — copy an entry, change the id |
