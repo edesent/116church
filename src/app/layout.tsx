@@ -23,7 +23,7 @@ const body = localFont({
   display: "swap",
 });
 
-const description = `1:16 Church in ${church.city}, ${church.stateCode} — a call to holiness and a life set apart. Bible Study ${gathering.rule.toLowerCase()} at 6:00 pm, in person and online. 1 Peter 1:16.`;
+const description = `1:16 Church in ${church.city}, ${church.stateCode} — a call to holiness and a life set apart. Bible Study ${gathering.rule} at 6:00 pm, in person and online. 1 Peter 1:16.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
