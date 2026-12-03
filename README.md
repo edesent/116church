@@ -1,9 +1,31 @@
-# TODO(demo) Church name, Town, State
+# 1:16 Church — Henderson, North Carolina
 
-Website concept for TODO(demo) church name, street address. TODO(demo) pastor.
-Requested through the Small Church Grant (TODO(demo) month year). TODO(demo) what they asked for, in their words.
+Website concept for **1:16 Church** ("116"), a new ministry in Henderson, NC 27536.
+Built December 2026. They have no previous website; everything here comes from their own
+Facebook page (`facebook.com/116Holiness`), their Linktree (`linktr.ee/116holiness`) and
+their YouTube podcast (`@remnant116`).
 
-Preview: https://SLUG.elijahdesent.com (hidden from search engines; see "Going live").
+Preview: https://116church.elijahdesent.com (hidden from search engines; see "Going live").
+
+## The concept — the Highway of Holiness
+
+Their logo already contains the website. Inside the blue-flame badge, a **road with a dashed
+centre line climbs out of an open Bible, through the middle of the 116, up to a lit cross** —
+and their Linktree bio says "Walking the Highway of Holiness," quoting Isaiah 35:8.
+
+So the site **is** that road:
+
+- `src/components/Highway.tsx` draws it — asphalt running away to a lit horizon with their
+  blue flame standing up both shoulders. It is the hero of the home page and of `/visit`.
+  All vector; no photographs, because there are none of this church online yet.
+- `src/components/Emblem.tsx` is their badge **redrawn as clean vector** — same words, same
+  flame, same road out of the Book. Pass each copy its own `uid` (two inline SVGs on one page
+  need different gradient ids). `compact` drops the ring lettering for small sizes.
+- `src/components/Mile.tsx` carries the road on between sections, so the page keeps moving
+  down the highway.
+
+Colours in `src/app/globals.css` are sampled off the logo: near-black `#05070d`, flame blue
+`#1f7bff` → `#6fd3ff`, and the chalky bone white of the numerals.
 
 ## Read this before editing (for people and AI assistants)
 
@@ -14,39 +36,83 @@ Preview: https://SLUG.elijahdesent.com (hidden from search engines; see "Going l
 - **Type curly quotes and apostrophes as the characters themselves (’ “ ”), not as `&rsquo;` / `&ldquo;`.**
 - **Deploys:** every push to `main` auto-deploys on Vercel. Run `npm run build` first. If the type-check fails, the live site does not update.
 - **Commit email** must be `Elimark1611@gmail.com`, or Vercel blocks the deploy.
-- **Fonts are self-hosted** in `src/fonts/` (`bash scripts/get-font.sh "<Family>" <weight>`). Don’t switch to `next/font/google`.
+- **Fonts are self-hosted** in `src/fonts/` — Anton (headlines), Cinzel (the carved caps, which
+  echo the "1 PETER 1:16" lettering on their cover photo) and Barlow (body and times).
+  Re-download with `bash scripts/get-font.sh "<Family>" <weight>`. Don’t switch to `next/font/google`.
 - **Times are set in the sans** (`.time` class), never in a display serif.
 
 ## Where things live
 
 | To change… | Edit |
 | --- | --- |
-| Service times | `services` in `src/lib/site.ts` |
-| A special event (drops off by itself after `endsOn`) | `events` in `src/lib/site.ts` |
-| Online giving | `giving.url` in `src/lib/site.ts` |
-| Address, phone, Facebook | `church` in `src/lib/site.ts` |
-| Pastor | `pastor` in `src/lib/site.ts` |
+| The standing Bible Study line ("every other Saturday at 6:00 pm") | `gathering` in `src/lib/site.ts` |
+| **The next Bible Study date** | add it to `events` in `src/lib/site.ts` (see below) |
+| Online giving (Cash App tag, card link) | `giving` in `src/lib/site.ts` |
+| City, phone, Facebook, Instagram, TikTok, YouTube, Linktree | `church` in `src/lib/site.ts` |
+| Pastors’ names (blank right now, on purpose) | `pastor` in `src/lib/site.ts` — fill it in and the About page shows it by itself |
+| The two verses | `verses` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
-| Photos | `public/photos/`. Alt text sits beside each image where it is used |
+| Photos, when you have some | `public/photos/`. Alt text sits beside each image where it is used |
 
-## How it works
+### Adding the next Bible Study
 
-TODO(demo) the concept in two or three bullets: what it is, where it came from in the church’s own material, and which component draws it.
+The home page and `/visit` show "The next one" with a real date whenever there is one in
+`events`, and fall back to "Every other Saturday · 6:00 pm · dates on Facebook" when there
+isn’t. Each entry removes itself the day after `endsOn`. To add the next one:
 
-- **Events expire by themselves.** Each event has `endsOn`; the pages re-render hourly (`revalidate = 3600` in `layout.tsx`). Keep that line.
-- **Forms** post to `/api/form`, which sends to the Slack/Teams webhook in `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to call the church. Spam defences: signed load-time token, honeypot, rate limit, no links in free text.
+```ts
+{
+  id: "bible-study-2026-12-19",
+  title: "Bible Study",
+  start: "2026-12-19",
+  endsOn: "2026-12-19",
+  time24: "18:00",
+  summary: gathering.invitation,
+  href: "/visit",
+},
+```
+
+`services` in `site.ts` is deliberately **empty**. It generates a weekly rule, and the
+gathering is every *other* Saturday — a weekly rule would advertise the wrong date half the
+time. Dates go in `events` instead.
 
 ## Confirm with the church
 
-TODO(demo) every fact that came from one source only, conflicts between sources, and every blank (service times, phone, giving link, event dates, photos of people who are not identified).
+1. **Is Bible Study every other Saturday, or every Saturday?** Their posts say "this Saturday"
+   on dates two weeks apart, which fits every-other; Eli’s note says every other. The site says
+   "every other Saturday at 6:00 pm". One confirmed date (Sat 5 Dec 2026) is in `events`.
+2. **Where do you meet?** No street address appears anywhere online, so the site says
+   "We meet in Henderson, NC" and asks people to message for the address. Put the real address
+   into `church.street` / `streetNumber` and add a map when they give it.
+3. **The online link.** Their posts say every study is "In-Person & Virtual", but the link is
+   posted on Facebook each time, so the site points there. If it’s a fixed Zoom/Meet link,
+   it can live on `/visit` instead.
+4. **Who are the pastors?** Nothing online names them. Several names appear tagged in their
+   posts (Mashay Freeman, Charles Huffman, Shawana Huffman) but **none is confirmed**, so the
+   site names nobody and has no leadership section.
+5. **The phone number** (919) 482-1890 is Eli’s CRM record for them, shown on `/contact` as
+   "call or text". If it’s a personal cell they don’t want published, delete `church.phoneB64`.
+6. **Photos.** There is not one real photograph of this church, its people or its room online —
+   it is weeks old. Everything here is drawn from their own logo and type. The moment they send
+   photos, they belong in the hero, on `/visit` and on `/about`.
+7. **Giving.** Both links were checked and both open: Cash App `$116Holiness` and a Square
+   checkout page. Confirm the Square page is the one they want people to land on.
 
 ## Rules that keep the site honest
 
-- Real church photos only. No stock photos and no AI images.
-- No “Watch live” button unless they really stream.
-- The phone number is stored base64 (`phoneB64`) and assembled in the browser by `src/components/Phone.tsx`. Never type the digits into a page.
+- Real church photos only. No stock photos and no AI images. (Most of their own Facebook post
+  graphics are labelled as AI content by Facebook, so none of them are used here.)
+- No "Watch live" button — they say "in person and virtual", but they do not run a public stream.
+- The phone number is stored base64 (`phoneB64`) and assembled in the browser by
+  `src/components/Phone.tsx`. Never type the digits into a page.
 - No raw email addresses on the site. Link to `/contact`.
 
 ## Going live
 
-Set `NEXT_PUBLIC_SITE_URL` to the real domain in Vercel. That turns off the noindex robots rule and fixes canonicals and JSON-LD in one move. **Delete the two demo-tracking lines in `src/app/layout.tsx`** (the comment and the `demo.js` script) when the church pays or goes live.
+Set `NEXT_PUBLIC_SITE_URL` to the real domain in Vercel. That turns off the noindex robots rule
+and the `X-Robots-Tag` header, and fixes canonicals and JSON-LD in one move. **Delete the two
+demo-tracking lines in `src/app/layout.tsx`** (the comment and the `demo.js` script) when the
+church pays or goes live.
+
+The contact and prayer forms post to `/api/form`, which needs `FORM_WEBHOOK_URL` (a Slack or
+Teams incoming webhook) set in Vercel. Until it is set the forms tell people to call instead.

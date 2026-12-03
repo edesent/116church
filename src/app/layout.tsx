@@ -1,35 +1,42 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
-import { church, isDemo, pastor, siteUrl } from "@/lib/site";
+import { church, gathering, isDemo, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Dated things (the next service, events that expire) switch over on their own; re-render hourly.
 export const revalidate = 3600;
 
-// Fonts must be self-hosted (next/font/google can fail the build on Vercel):
-//   bash scripts/get-font.sh "Young Serif" 400        -> src/fonts/young-serif-400.woff2
-// then load them here with next/font/local and put the variables on <html>:
-//
-//   import localFont from "next/font/local";
-//   const display = localFont({ src: "../fonts/young-serif-400.woff2", variable: "--font-display", display: "swap" });
-//   <html lang="en" className={`${display.variable} ${body.variable}`}>
+// Self-hosted (next/font/google can fail the build on Vercel). Re-download with
+//   bash scripts/get-font.sh "Anton" 400
+const display = localFont({ src: "../fonts/anton-400.woff2", variable: "--font-display", display: "swap" });
+const carved = localFont({ src: "../fonts/cinzel-400-700.woff2", variable: "--font-carved", display: "swap" });
+const body = localFont({
+  src: [
+    { path: "../fonts/barlow-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/barlow-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/barlow-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+});
 
-const description = `TODO(demo) one or two plain sentences: ${church.name} in <town>, service times, ${pastor.title} ${pastor.name}.`;
+const description = `1:16 Church in ${church.city}, ${church.stateCode} — a call to holiness and a life set apart. Bible Study ${gathering.rule.toLowerCase()} at 6:00 pm, in person and online. 1 Peter 1:16.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: church.name,
-    template: `%s · ${church.short}`,
+    default: `1:16 Church — Henderson, NC`,
+    template: `%s · 1:16 Church`,
   },
   description,
   openGraph: {
     type: "website",
     siteName: church.name,
-    title: church.name,
+    title: "1:16 Church — Henderson, NC",
     description,
-    // TODO(demo) the link preview texts and Facebook show: a 1200x630 shot of the hero,
-    // made with  node ~/demo-agent/tools/og-shot.mjs <live url> public/photos/og.jpg  (check.mjs fails without it)
     images: [{ url: "/photos/og.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
@@ -37,36 +44,42 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff", // TODO(demo)
+  themeColor: "#05070d",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Church",
   name: church.name,
+  alternateName: "116 Holiness",
   url: siteUrl,
   description,
   address: {
     "@type": "PostalAddress",
-    streetAddress: `${church.streetNumber} ${church.street}`.trim(),
     addressLocality: church.city,
     addressRegion: church.stateCode,
     postalCode: church.zip,
     addressCountry: "US",
   },
-  sameAs: [church.facebook, church.youtube].filter(Boolean),
+  sameAs: [church.facebook, church.youtube, church.instagram, church.tiktok].filter(Boolean),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${carved.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        {/* TODO(demo) <Header /> — render the phone menu as a SIBLING of any backdrop-blur header, never inside it */}
-        <main>{children}</main>
-        {/* TODO(demo) <Footer /> */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-flame focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Demo tracking (CRM → Demo Tracking). Remove at go-live. */}
