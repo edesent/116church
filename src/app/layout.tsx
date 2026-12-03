@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import WelcomePopup from "@/components/WelcomePopup";
 import { church, gathering, isDemo, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
+        <WelcomePopup />
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
