@@ -23,7 +23,10 @@ const body = localFont({
   display: "swap",
 });
 
-const description = `1:16 Church in ${church.city}, ${church.stateCode} — a call to holiness and a life set apart. Bible Study ${gathering.rule} at 6:00 pm, in person and online. 1 Peter 1:16.`;
+// "Every other Saturday" starts a sentence in the nav but sits mid-sentence here,
+// so drop its first capital without flattening the weekday.
+const cadence = gathering.rule.charAt(0).toLowerCase() + gathering.rule.slice(1);
+const description = `1:16 Church in ${church.city}, ${church.stateCode} — a call to holiness and a life set apart. Bible Study ${cadence} at 6:00 pm, in person and online. 1 Peter 1:16.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
