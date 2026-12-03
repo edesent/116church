@@ -114,6 +114,44 @@ export default function Home() {
 
       <Mile />
 
+      {/* ——— a real story from the life of the church ——— */}
+      <section className="px-5 py-12">
+        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-[0.82fr_1.18fr] sm:items-center">
+          <div data-reveal="0">
+            <p className="carved text-[0.62rem] text-flame-bright">Baptism · October 2026</p>
+            <h2 className="display lit mt-4 text-4xl sm:text-5xl">
+              Buried with Christ.
+              <br />Raised to new life.
+            </h2>
+            <p className="mt-6 leading-relaxed text-ink/85">
+              Baptism is a public yes to Jesus — the old life buried, the new life beginning, and a
+              church family there to celebrate every step.
+            </p>
+            <a
+              href="https://www.instagram.com/p/DgKaTRoRo3F/"
+              rel="noreferrer"
+              className="link-u mt-6 inline-block text-flame-bright"
+            >
+              Watch the baptism reel on Instagram →
+            </a>
+          </div>
+
+          <div className="mx-auto w-full max-w-[31rem]" data-reveal="1">
+            <div className="panel h-[700px] overflow-hidden bg-black sm:h-[780px]">
+              <iframe
+                src="https://www.instagram.com/p/DgKaTRoRo3F/embed/"
+                title="1:16 Church baptism in October 2026"
+                className="h-full w-full border-0"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Mile />
+
       {/* ——— the two things they put out every week ——— */}
       <section className="px-5 py-12">
         <div className="mx-auto max-w-5xl">
