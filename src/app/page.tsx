@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import Highway from "@/components/Highway";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
@@ -20,9 +19,7 @@ export default function Home() {
         </div>
 
         <div className="mx-auto flex min-h-[86vh] max-w-5xl flex-col items-center justify-center px-5 pb-14 pt-8 text-center sm:pb-20 sm:pt-20">
-          <Logo className="h-32 w-32 object-contain drop-shadow-[0_0_28px_rgba(31,123,255,0.5)] sm:h-60 sm:w-60" priority />
-
-          <h1 className="display lit mt-6 text-[2.45rem] leading-[0.95] sm:mt-9 sm:text-7xl">
+          <h1 className="display lit text-[2.45rem] leading-[0.95] sm:text-7xl">
             A call to holiness.
             <br />A life set apart.
           </h1>
