@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Mile from "@/components/Mile";
-import { church, pastor, verses } from "@/lib/site";
+import { church, pastor, story, verses } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About 1:16",
@@ -67,6 +67,36 @@ export default function About() {
 
       <Mile />
 
+      {/* how it began — their own announcement, word for word */}
+      <section className="px-5 py-12">
+        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-[0.8fr_1.2fr]">
+          <div data-reveal="0">
+            <p className="carved text-[0.62rem] text-flame-bright">How 1:16 began</p>
+            <h2 className="display lit mt-4 text-4xl sm:text-5xl">{story.heading}</h2>
+            <p className="scripture mt-8 border-l-2 border-flame pl-5 text-lg leading-relaxed text-bone">
+              “{story.verse.text}”
+              <span className="carved mt-3 block text-[0.6rem] text-flame-bright">{story.verse.ref}</span>
+            </p>
+          </div>
+          <div data-reveal="1">
+            {story.paragraphs.map((t, i) => (
+              <p key={i} className={`leading-relaxed ${i ? "mt-5 text-dim" : "text-lg text-ink/90"}`}>
+                {t}
+              </p>
+            ))}
+            <p className="mt-7 text-lg font-semibold leading-relaxed text-bone">{story.close}</p>
+            <p className="mt-6 text-sm text-dim">
+              From our announcement on November 27, 2026.{" "}
+              <Link href="/watch" className="link-u text-flame-bright">
+                Watch it
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Mile />
+
       {/* who we are with */}
       <section className="px-5 py-12">
         <div className="mx-auto max-w-5xl">
@@ -106,6 +136,10 @@ export default function About() {
                 two states, one mission — from Texas to North Carolina. We are not building an empire;
                 we are advancing the Kingdom.
               </p>
+              <p className="mt-4 leading-relaxed text-bone">{church.affiliate.mission}</p>
+              <a href={church.affiliate.tiktok} rel="noreferrer" className="link-u mt-4 inline-block text-flame-bright">
+                Open Arms on TikTok →
+              </a>
             </div>
           </div>
         </div>

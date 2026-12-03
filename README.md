@@ -52,6 +52,10 @@ Colours in `src/app/globals.css` are sampled off the logo: near-black `#05070d`,
 | City, phone, Facebook, Instagram, TikTok, YouTube, Linktree | `church` in `src/lib/site.ts` |
 | Pastors’ names (blank right now, on purpose) | `pastor` in `src/lib/site.ts` — fill it in and the About page shows it by itself |
 | The two verses | `verses` in `src/lib/site.ts` |
+| **The Watch page** (podcast episodes, TikTok clips, Shorts, Instagram reels) | `media` in `src/lib/site.ts` — copy an entry, change the id |
+| **This week’s Monday Manna** | `manna` in `src/lib/site.ts` (date, title, text) |
+| Social accounts and handles (footer, home, Watch) | `socials` in `src/lib/site.ts` |
+| "How 1:16 began" on the About page | `story` in `src/lib/site.ts` — their own announcement, word for word |
 | Navigation | `nav` in `src/lib/site.ts` |
 | Logo and authentic photos | `public/photos/`. Alt text sits beside each image where it is used |
 
@@ -76,6 +80,18 @@ isn’t. Each entry removes itself the day after `endsOn`. To add the next one:
 `services` in `site.ts` is deliberately **empty**. It generates a weekly rule, and the
 gathering is every *other* Saturday — a weekly rule would advertise the wrong date half the
 time. Dates go in `events` instead.
+
+## Video and social content
+
+- `/watch` gathers what they post: Remnant 116 episodes and Shorts (YouTube `@remnant116`),
+  Saturday clips (TikTok `@116.holiness`), reels (Instagram) and the latest Monday Manna.
+- Every player is `src/components/LiteEmbed.tsx`: a still or a title with a play button, and the
+  real YouTube/TikTok/Instagram player only loads when it is pressed. Don’t paste raw iframes.
+- `public/video/study-loop.mp4` is a silent 12-second loop cut from their own TikTok of the
+  21 November study (captions cropped off). `src/components/LoopVideo.tsx` plays it on the home page.
+- Episode and Short thumbnails in `public/photos/` are their own YouTube thumbnails.
+- Their flyer graphics (Monday Manna art, "One Kingdom. Two States.") are AI-made, so the site
+  sets their words in type instead of showing the images.
 
 ## Confirm with the church
 

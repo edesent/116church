@@ -1,16 +1,9 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import Phone from "./Phone";
+import { SocialDots } from "./Socials";
 import { church, gathering, nav } from "@/lib/site";
 import { fmtTime } from "@/lib/schedule";
-
-const socials = [
-  { href: church.facebook, label: "Facebook" },
-  { href: church.instagram, label: "Instagram" },
-  { href: church.tiktok, label: "TikTok" },
-  { href: church.youtube, label: "YouTube" },
-  { href: church.linktree, label: "Linktree" },
-];
 
 export default function Footer() {
   return (
@@ -44,18 +37,10 @@ export default function Footer() {
 
         <div>
           <p className="carved text-[0.62rem] text-flame-bright">Find us</p>
-          <ul className="mt-3 space-y-1.5 text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="link-u text-dim hover:text-bone" rel="noreferrer">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Phone className="link-u text-dim hover:text-bone" fallback="Call or text" />
-            </li>
-          </ul>
+          <SocialDots className="mt-3" />
+          <p className="mt-4 text-sm">
+            <Phone className="link-u text-dim hover:text-bone" fallback="Call or text" />
+          </p>
         </div>
       </div>
 

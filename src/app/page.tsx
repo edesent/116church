@@ -1,10 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import Highway from "@/components/Highway";
+import LiteEmbed from "@/components/LiteEmbed";
+import LoopVideo from "@/components/LoopVideo";
+import Socials, { SocialDots } from "@/components/Socials";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
-import { church, gathering, giving, verses } from "@/lib/site";
-import { fmtTime } from "@/lib/schedule";
+import { church, gathering, giving, manna, media, verses } from "@/lib/site";
+import { fmtDay, fmtTime } from "@/lib/schedule";
 
 export default function Home() {
   return (
@@ -51,6 +53,8 @@ export default function Home() {
               What 1:16 is
             </Link>
           </div>
+
+          <SocialDots className="mt-8 justify-center" />
         </div>
       </section>
 
@@ -75,6 +79,51 @@ export default function Home() {
       {/* ——— what they came here to find out ——— */}
       <section className="px-5 py-4">
         <NextGathering />
+      </section>
+
+      <Mile />
+
+      {/* ——— the room itself: a silent loop cut from their own Saturday clip ——— */}
+      <section className="px-5 py-12">
+        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
+          <div className="relative mx-auto w-full max-w-[26rem]" data-reveal="0">
+            <div className="absolute -inset-3 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(31,123,255,0.4),rgba(31,123,255,0)_70%)] blur-xl" />
+            <LoopVideo
+              className="aspect-[15/22] w-full border border-[rgba(111,211,255,0.3)] object-cover"
+              src="/video/study-loop.mp4"
+              poster="/photos/study-teaching.jpg"
+              label="Teaching at a 1:16 Saturday night Bible Study"
+            />
+            <p className="time absolute left-0 top-4 bg-flame px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
+              Saturday, Nov 21
+            </p>
+          </div>
+
+          <div data-reveal="1">
+            <p className="carved text-[0.62rem] text-flame-bright">From the room</p>
+            <h2 className="display lit mt-4 text-4xl sm:text-6xl">
+              Faith &amp; fire
+              <br />
+              demands a shift
+            </h2>
+            <p className="scripture mt-7 border-l-2 border-flame pl-5 text-xl leading-relaxed text-bone sm:text-2xl">
+              “It first has to break everything that you’re holding onto. Once it breaks, the fire
+              can do its job.”
+            </p>
+            <p className="mt-6 max-w-lg leading-relaxed text-dim">
+              That is what a Saturday night sounds like here. An open Bible, a screen, and somebody
+              who is not going to let the text stay comfortable.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/watch" className="btn btn-flame text-sm">
+                Watch the clips
+              </Link>
+              <Link href="/visit" className="btn btn-ghost text-sm">
+                Get in the room
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <Mile />
@@ -160,48 +209,64 @@ export default function Home() {
             <h2 className="display lit mt-4 text-4xl sm:text-5xl">Stay in the Word all week</h2>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <a
-              href={church.facebook}
-              rel="noreferrer"
-              className="panel group block px-7 py-9 transition-colors hover:border-[rgba(111,211,255,0.45)]"
-              data-reveal="0"
-            >
-              <p className="display text-3xl text-bone">Monday Manna</p>
-              <p className="mt-4 leading-relaxed text-dim">
-                A little spiritual nourishment to start your week — posted every Monday on our
-                Facebook page.
-              </p>
-              <p className="carved mt-6 text-[0.6rem] text-flame-bright group-hover:text-bone">
-                Read this week’s →
-              </p>
-            </a>
-
-            <a
-              href={church.youtube}
-              rel="noreferrer"
-              className="panel group block overflow-hidden transition-colors hover:border-[rgba(111,211,255,0.45)]"
-              data-reveal="1"
-            >
-              <Image
-                src="/photos/remnant-podcast.jpg"
-                alt="The Remnant 116 podcast hosts in conversation"
-                width={1280}
-                height={430}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="aspect-[16/7] w-full object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
-              />
-              <div className="px-7 py-7">
-                <p className="display text-3xl text-bone">Remnant 116</p>
-                <p className="mt-4 leading-relaxed text-dim">
-                  Our podcast, on YouTube. Longer conversation about holiness, the Word and the life
-                  set apart.
+          <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.25fr]">
+            <div className="panel flex flex-col justify-between px-7 py-9" data-reveal="0">
+              <div>
+                <p className="carved text-[0.6rem] text-flame-bright">
+                  Monday Manna · {fmtDay(manna.date, { month: "long", day: "numeric" })}
                 </p>
-                <p className="carved mt-6 text-[0.6rem] text-flame-bright group-hover:text-bone">
-                  Listen on YouTube →
+                <p className="display mt-4 text-3xl text-bone sm:text-4xl">{manna.title}</p>
+                <p className="scripture mt-5 text-lg leading-relaxed text-ink/90 sm:text-xl">
+                  {manna.text}
                 </p>
               </div>
-            </a>
+              <p className="mt-8 text-sm leading-relaxed text-dim">
+                A little spiritual nourishment to start your week — every Monday on{" "}
+                <a href={church.facebook} rel="noreferrer" className="link-u text-flame-bright">
+                  Facebook
+                </a>{" "}
+                and{" "}
+                <a href={church.tiktok} rel="noreferrer" className="link-u text-flame-bright">
+                  TikTok
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="panel overflow-hidden" data-reveal="1">
+              <LiteEmbed
+                kind="youtube"
+                id={media.episodes[0].id}
+                title={`${media.episodes[0].title} ${media.episodes[0].sub}`}
+                poster={media.episodes[0].poster}
+                sizes="(min-width: 1024px) 560px, 100vw"
+              />
+              <div className="flex flex-wrap items-end justify-between gap-4 px-7 py-6">
+                <div>
+                  <p className="carved text-[0.6rem] text-flame-bright">Remnant 116 · the podcast</p>
+                  <p className="display mt-2 text-3xl text-bone">{media.episodes[0].title}</p>
+                  <p className="mt-1.5 text-dim">{media.episodes[0].sub}</p>
+                </div>
+                <Link href="/watch" className="link-u text-flame-bright">
+                  Every episode and clip →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Mile />
+
+      {/* ——— every place they post ——— */}
+      <section className="px-5 py-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center" data-reveal="0">
+            <p className="carved text-[0.62rem] text-flame-bright">Stay connected. Stay expectant.</p>
+            <h2 className="display lit mt-4 text-4xl sm:text-5xl">Follow 1:16</h2>
+          </div>
+          <div className="mt-9" data-reveal="1">
+            <Socials />
           </div>
         </div>
       </section>

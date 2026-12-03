@@ -52,7 +52,111 @@ export const church = {
   tiktok: "https://www.tiktok.com/@116.holiness",
   linktree: "https://linktr.ee/116holiness",
   /** From their Facebook intro: "Affiliate of Open Arms- Eagle Lake,TX". */
-  affiliate: { name: "Open Arms", place: "Eagle Lake, Texas" },
+  affiliate: {
+    name: "Open Arms",
+    place: "Eagle Lake, Texas",
+    /** The handle 1:16 tags in every post about the affiliation. */
+    tiktok: "https://www.tiktok.com/@openarmschurch_",
+    /** Lettered around the Open Arms seal in 1:16's own announcement video. */
+    mission: "Reaching the lost, restoring hope, walking in destiny.",
+  },
+};
+
+/**
+ * Every place 1:16 posts, with the handle exactly as it appears there.
+ * The footer, the Contact page and the Watch page all read this list.
+ */
+export const socials: { id: "facebook" | "instagram" | "tiktok" | "youtube" | "linktree"; label: string; handle: string; href: string; what: string }[] = [
+  { id: "facebook", label: "Facebook", handle: "116Holiness", href: church.facebook, what: "Bible Study dates and the online link" },
+  { id: "instagram", label: "Instagram", handle: "@116.holiness", href: church.instagram, what: "Reels, baptisms and invitations" },
+  { id: "tiktok", label: "TikTok", handle: "@116.holiness", href: church.tiktok, what: "Clips from Saturday night" },
+  { id: "youtube", label: "YouTube", handle: "@116Holiness", href: church.youtube, what: "The Remnant 116 podcast" },
+  { id: "linktree", label: "Linktree", handle: "116holiness", href: church.linktree, what: "Every link in one place" },
+];
+
+/**
+ * What 1:16 has put out, taken from their own channels on 3 December 2026.
+ * To add something new, copy an entry and change the id — the Watch page and
+ * the home page pick it up.
+ */
+export const media = {
+  /** Full podcast episodes on YouTube. `id` is the part after "watch?v=". Newest first. */
+  episodes: [
+    {
+      id: "ZzWRiyMAF00",
+      title: "Christian or Disciple?",
+      sub: "Does your life reflect who you follow?",
+      poster: "/photos/ep-christian-or-disciple.jpg",
+    },
+    {
+      id: "OWbE8sTE-y0",
+      title: "God Is Bringing Forth a Remnant",
+      sub: "Who is Remnant 116?",
+      poster: "/photos/ep-who-is-remnant-116.jpg",
+    },
+  ],
+  /** YouTube Shorts with real footage. */
+  shorts: [
+    { id: "TW73EIoDj54", title: "Saturday at 6, in person or live", poster: "/photos/short-every-saturday.jpg" },
+    { id: "vfc_M1qjGJE", title: "Are y’all ready?", poster: "/photos/short-are-yall-ready.jpg" },
+  ],
+  /** TikTok clips. `id` is the long number at the end of the video's link. */
+  clips: [
+    {
+      id: "7711519012852632863",
+      date: "2026-11-23",
+      title: "Faith & Fire Demands a Shift",
+      note: "From the study on Saturday, 21 November.",
+    },
+    {
+      id: "7714751317431962911",
+      date: "2026-12-02",
+      title: "My word is like fire",
+      note: "“It first has to break everything that you’re holding onto. Once it breaks, the fire can do its job.”",
+    },
+    {
+      id: "7712992990804888862",
+      date: "2026-11-27",
+      title: "The fire in Texas has reached NC",
+      note: "The announcement: 1:16 becomes an affiliate of Open Arms.",
+    },
+    {
+      id: "7712905088527797535",
+      date: "2026-11-27",
+      title: "A Spiritual Birth. A New Assignment.",
+      note: "How Remnant 116 became 1:16, in the church’s own words.",
+    },
+  ],
+  /** Instagram posts. `code` is the part after /p/ in the post's link. */
+  reels: [
+    { code: "DgKaTRoRo3F", title: "Baptism", note: "Buried with Christ, raised to new life. October 2026." },
+    { code: "DdRkxtrRxst", title: "You’re invited", note: "A personal invitation to Bible Study." },
+  ],
+};
+
+/**
+ * Monday Manna — "a little spiritual nourishment to start your week", posted
+ * every Monday. Paste the newest one here; the date is YYYY-MM-DD.
+ */
+export const manna = {
+  date: "2026-11-30",
+  title: "Don’t Reject Jesus Because of Judas",
+  text: "Don’t allow the actions of people to change your heart toward Jesus. Judas may have betrayed Him, but Jesus is still faithful.",
+};
+
+/**
+ * How 1:16 began, from the church's own announcement on 27 November 2026.
+ * These are their sentences; do not paraphrase them.
+ */
+export const story = {
+  heading: "A spiritual birth. A new assignment. A divine alignment.",
+  paragraphs: [
+    "What appeared to be a season of transition was really a season of spiritual birthing. God was working behind the scenes, developing, stretching, preparing, and positioning us for what He had already ordained.",
+    "Remnant 116 was not the final destination; it was the womb that carried what God intended to birth. The groundwork was not in vain. Every prayer, every sacrifice, every lesson, and every season of preparation served a greater Kingdom purpose.",
+    "This is more than a name change or a new affiliation. It is a divine alignment, a posture of submission, and an intentional yes to the direction God is leading us. Together, we will labor to reach the lost, restore hope, live holy, and walk in destiny.",
+  ],
+  close: "The birthing was necessary. The alignment is intentional. The assignment is Kingdom.",
+  verse: { ref: "Isaiah 66:9 KJV", text: "Shall I bring to the birth, and not cause to bring forth? saith the LORD." },
 };
 
 /**
@@ -165,7 +269,8 @@ export const giving = {
 /** Keep labels short: long uppercase labels wrap and break the header on phones. */
 export const nav: { href: string; label: string; short: string }[] = [
   { href: "/visit", label: "Bible Study", short: "Study" },
-  { href: "/about", label: "About 1:16", short: "About" },
+  { href: "/watch", label: "Watch", short: "Watch" },
+  { href: "/about", label: "About", short: "About" },
   { href: "/give", label: "Give", short: "Give" },
   { href: "/contact", label: "Contact", short: "Contact" },
 ];
