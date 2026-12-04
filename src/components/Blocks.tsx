@@ -12,16 +12,14 @@ export function Partnership({ title = "United in Kingdom Purpose", kicker = "Kin
     <div className="panel px-6 py-12 text-center sm:px-12 sm:py-16" data-reveal="0">
       <Kicker>{kicker}</Kicker>
       <h2 className="display lit mt-4 text-4xl sm:text-5xl">{title}</h2>
-      <div className="mt-10 flex items-center justify-center gap-5 sm:gap-12">
+      <div className="mx-auto mt-10 max-w-xs sm:max-w-sm">
         <Image
-          src="/photos/open-arms-logo.png"
-          alt="Open Arms — Reaching the Lost. Restoring Hope. Walking in Destiny."
-          width={532}
-          height={532}
-          className="h-28 w-28 sm:h-44 sm:w-44"
+          src="/photos/kingdom-partnership.jpg"
+          alt="One Kingdom. Two states. Open Arms in Texas and 1:16 Church in North Carolina, linked together."
+          width={700}
+          height={875}
+          className="w-full rounded-sm border border-[rgba(111,211,255,0.3)]"
         />
-        <span aria-hidden="true" className="h-px w-8 bg-flame-bright shadow-[0_0_14px_rgba(111,211,255,0.9)] sm:w-20" />
-        <Logo className="h-28 w-28 rounded-full object-cover sm:h-44 sm:w-44" />
       </div>
       <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-ink/90">
         1:16 Church is affiliated with {church.affiliate.name}.
