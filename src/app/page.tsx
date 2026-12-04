@@ -86,7 +86,7 @@ export default function Home() {
           </div>
           <Photo
             src="/photos/community-talking.jpg"
-            alt="A small group of men and women in conversation outdoors"
+            alt="Members of 1:16 Church in conversation outdoors"
             focus="50% 40%"
           />
         </div>
