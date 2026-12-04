@@ -128,3 +128,19 @@ export function relativeDay(iso: string) {
   if (iso === addDays(today, 1)) return "Tomorrow";
   return fmtDay(iso, { weekday: "long", month: "short", day: "numeric" });
 }
+
+/**
+ * The exact moment (epoch ms) of a date and clock time in the church's own
+ * time zone, daylight saving included. The countdown uses it.
+ */
+export function momentOf(iso: string, time24: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const [h, mi] = time24.split(":").map(Number);
+  const guess = Date.UTC(y, m - 1, d, h, mi);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date(guess));
+  const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
+  const shown = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"));
+  return guess - (shown - guess);
+}

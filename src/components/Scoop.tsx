@@ -54,12 +54,11 @@ export default function Scoop({ limit }: { limit?: number }) {
               href={c.href}
               className="panel group flex h-full flex-col overflow-hidden transition-colors hover:border-[rgba(111,211,255,0.55)]"
             >
-              {c.flyer ? (
-                <Image src={c.flyer} alt={`${c.title} flyer`} width={900} height={900} className="aspect-[4/3] w-full bg-black object-contain" />
-              ) : null}
               <div className="flex flex-1 gap-5 px-6 py-7">
-                <div className="grid h-[4.6rem] w-[4.6rem] shrink-0 place-items-center bg-[linear-gradient(180deg,var(--flame-bright),var(--flame))] text-center text-[#03101f]">
-                  {c.day ? (
+                <div className="grid h-[4.6rem] w-[4.6rem] shrink-0 place-items-center overflow-hidden bg-[linear-gradient(180deg,var(--flame-bright),var(--flame))] text-center text-[#03101f]">
+                  {c.flyer ? (
+                    <Image src={c.flyer} alt="" width={160} height={160} className="h-full w-full object-cover" />
+                  ) : c.day ? (
                     <span className="time leading-none">
                       <span className="block text-[0.7rem] font-bold uppercase tracking-widest">{c.month}</span>
                       <span className="display block text-4xl">{c.day}</span>

@@ -1,7 +1,7 @@
 import Image from "next/image";
+import Embers from "./Embers";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Highway from "./Highway";
 
 /** The small carved line above a headline. */
 export function Kicker({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -77,14 +77,16 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-[var(--hair)]">
-      <div className="absolute inset-0 -z-10 opacity-60">
-        <Highway uid={uid} className="h-full w-full" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,rgba(3,6,13,0.78),rgba(3,6,13,0.35)_70%,rgba(3,6,13,0.1))]" />
+      <div className="absolute inset-0 -z-10" data-bg={uid}>
+        {/* Blue fire rising from the corners, matching the church's own flame artwork. */}
+        <Image src="/photos/bg-flames.webp" alt="" fill priority sizes="100vw" className="object-cover object-bottom" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_70%_at_50%_40%,rgba(3,6,13,0.7),rgba(3,6,13,0.25)_70%,rgba(3,6,13,0))]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#05070d]" />
+        <Embers />
       </div>
       <div className="mx-auto max-w-4xl px-5 pb-16 pt-16 text-center sm:pb-24 sm:pt-24">
         <Kicker>{kicker}</Kicker>
-        <h1 className="display lit mt-5 text-[2.9rem] leading-[0.94] sm:text-8xl">{title}</h1>
+        <h1 className="display lit rise mt-5 text-[2.9rem] leading-[0.94] sm:text-8xl">{title}</h1>
         {lines ? (
           <p className="scripture mt-7 text-xl leading-snug text-bone sm:text-3xl">
             {lines.map((l) => (
@@ -127,7 +129,7 @@ export function Cards({
         const href = x.href ?? cta?.href;
         const inner = (
           <>
-            <span className="time text-sm font-semibold text-flame-bright">{String(i + 1).padStart(2, "0")}</span>
+            <span className="display lit-blue text-4xl leading-none">{String(i + 1).padStart(2, "0")}</span>
             <span className="display mt-3 block text-2xl leading-[1.02] text-bone sm:text-[1.7rem]">{x.name}</span>
             <span className="mt-3 block flex-1 leading-relaxed text-dim">{x.text}</span>
             {href ? (
@@ -140,7 +142,7 @@ export function Cards({
         return (
           <li key={x.name} className="bg-[#070b15]" data-reveal={i % 3}>
             {href ? (
-              <Link href={href} className="group flex h-full flex-col px-6 py-7 transition-colors hover:bg-[rgba(31,123,255,0.12)]">
+              <Link href={href} className="group relative flex h-full flex-col px-6 py-7 transition duration-300 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-[linear-gradient(90deg,var(--flame),var(--flame-bright))] before:transition-transform before:duration-300 hover:bg-[rgba(31,123,255,0.14)] hover:before:scale-x-100">
                 {inner}
               </Link>
             ) : (

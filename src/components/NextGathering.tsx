@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { church, gathering } from "@/lib/site";
-import { fmtDay, fmtTime, relativeDay, upcoming } from "@/lib/schedule";
+import Countdown from "./Countdown";
+import { fmtDay, fmtTime, momentOf, relativeDay, upcoming } from "@/lib/schedule";
 
 /**
  * The next Bible Study, when the church has announced a date (they go in
@@ -12,7 +13,7 @@ export default function NextGathering() {
   const next = upcoming(1).find((e) => e.title === gathering.name);
 
   return (
-    <div className="panel mx-auto max-w-3xl px-6 py-9 text-center sm:px-10 sm:py-11">
+    <div className="panel mx-auto max-w-3xl px-6 py-9 text-center shadow-[0_0_60px_rgba(31,123,255,0.22)] sm:px-10 sm:py-11">
       <p className="carved text-[0.62rem] text-flame-bright">
         {next ? "The next one" : "When we gather"}
       </p>
@@ -24,6 +25,7 @@ export default function NextGathering() {
             {relativeDay(next.date)} · {fmtTime(next.time24)}
           </p>
           <p className="time mt-1 text-sm text-dim">{fmtDay(next.date)}</p>
+          <Countdown target={momentOf(next.date, next.time24)} />
         </>
       ) : (
         <>

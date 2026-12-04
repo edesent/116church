@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Founders, Partnership, StayConnected } from "@/components/Blocks";
-import Highway from "@/components/Highway";
+import Image from "next/image";
+import Embers from "@/components/Embers";
+import Marquee from "@/components/Marquee";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
 import { SocialDots } from "@/components/Socials";
@@ -13,16 +15,33 @@ export default function Home() {
       {/* ——— 1 · Welcome: the road out of their own badge ——— */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <Highway uid="hero" className="h-full w-full" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_46%_at_50%_58%,rgba(3,6,13,0.7),rgba(3,6,13,0.32)_58%,rgba(3,6,13,0)_84%)]" />
+          {/* The Highway of Holiness: a flame-lined road, made to match the church's own blue-fire artwork. */}
+          <Image
+            src="/photos/bg-road.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_62%]"
+          />
+          {/* On a phone the road's own flames fall outside the crop, so bring the fire in along the bottom. */}
+          <Image
+            src="/photos/bg-flames.webp"
+            alt=""
+            width={1881}
+            height={836}
+            sizes="140vw"
+            className="absolute bottom-0 left-[-25%] z-10 h-auto w-[150%] max-w-none mix-blend-screen sm:hidden"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_48%_at_50%_44%,rgba(3,6,13,0.62),rgba(3,6,13,0.22)_62%,rgba(3,6,13,0)_86%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#05070d]" />
+          <Embers />
         </div>
 
         <div className="mx-auto flex min-h-[88vh] max-w-5xl flex-col items-center justify-center px-5 pb-16 pt-10 text-center sm:pb-24 sm:pt-20">
-          <h1 className="display lit text-[2.7rem] leading-[0.93] sm:text-8xl">
-            Called to holiness.
-            <br />
-            <span className="lit-blue">Set apart for purpose.</span>
+          <h1 className="display lit text-[3rem] leading-[0.92] sm:text-[7.5rem]">
+            <span className="rise block">Called to holiness.</span>
+            <span className="rise rise-2 lit-blue flicker block">Set apart for purpose.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink/95 sm:text-2xl">
@@ -51,6 +70,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee tilt items={[...lines.three, "1 Peter 1:16", "Be ye holy; for I am holy", "Isaiah 35:8"]} />
+
       {/* ——— 2 · Who We Are ——— */}
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
@@ -58,7 +79,7 @@ export default function Home() {
             <Kicker>Who We Are</Kicker>
             <h2 className="display lit mt-4 text-4xl sm:text-6xl">
               More than a gathering.
-              <br />A life set apart.
+              <br />A life <span className="stroke lit-blue">set apart.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink/85">
               1:16 Church is rooted in the Word of God and committed to cultivating a lifestyle of
@@ -113,7 +134,7 @@ export default function Home() {
           <div data-reveal="0">
             <Kicker>Gather With Us</Kicker>
             <h2 className="display lit mt-4 text-4xl sm:text-6xl">
-              Grow in the Word.
+              Grow in <span className="stroke">the Word.</span>
               <br />
               Gather in His presence.
             </h2>

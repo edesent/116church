@@ -92,6 +92,18 @@ also posts each one to a Slack or Teams channel. Prayer requests should go only 
 leaders and the prayer team can see. The Scoop sign-up collects consent for email and text but
 nothing sends automatically.
 
+### Backgrounds and motion
+
+- `public/photos/bg-road.webp` (home hero) and `bg-flames.webp` (top of every other page) were
+  made with ChatGPT's image model to match the blue-fire style of the church's own artwork and
+  the inspiration pictures they texted on 4 December 2026. They are scenery only: no people,
+  no building, no text. `src/components/Highway.tsx` (the old drawn road) is no longer used.
+- Motion lives at the bottom of `src/app/globals.css`: the running tagline band
+  (`components/Marquee.tsx`), rising sparks (`Embers.tsx`), the flickering headline, the brush
+  stroke under a word (`.stroke`) and the countdown to the next Bible study (`Countdown.tsx`,
+  shown whenever `events` in `site.ts` has an upcoming date). All of it stops for visitors who
+  ask their device for reduced motion.
+
 ### Photos
 
 `public/photos/community-*.jpg` are free Unsplash-licensed photographs, added because the church
