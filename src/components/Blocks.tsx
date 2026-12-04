@@ -26,7 +26,9 @@ export function Partnership({ title = "United in Kingdom Purpose", kicker = "Kin
       <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-ink/90">
         1:16 Church is affiliated with {church.affiliate.name}.
       </p>
-      <p className="scripture mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-bone sm:text-2xl">{lines.partnership}</p>
+      <p className="scripture mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-bone sm:text-2xl">
+        A kingdom partnership to reach the lost, restore hope, live <span className="lit-blue">holy</span> and walk in destiny together.
+      </p>
     </div>
   );
 }

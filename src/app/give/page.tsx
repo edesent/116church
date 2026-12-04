@@ -164,7 +164,7 @@ export default async function Give() {
             is establishing through 1:16 Church.
           </p>
           <p className="scripture mt-6 text-xl leading-relaxed text-bone sm:text-2xl">
-            Together, we are laying a foundation rooted in Christ, built on holiness and united in
+            Together, we are laying a foundation rooted in Christ, built on <span className="lit-blue">holiness</span> and united in
             purpose.
           </p>
         </div>

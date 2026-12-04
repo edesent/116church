@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GatheringGallery from "@/components/GatheringGallery";
 import LiteEmbed from "@/components/LiteEmbed";
 import LoopVideo from "@/components/LoopVideo";
 import NextGathering from "@/components/NextGathering";
@@ -107,21 +108,24 @@ export default function Gather() {
       </Section>
 
       {/* 4 · Worship & Prayer Gatherings */}
-      <Section>
-        <div data-reveal="0">
-          <Kicker>Worship &amp; Prayer Gatherings</Kicker>
-          <h2 className="display lit mt-4 text-4xl sm:text-6xl">A place to seek His presence</h2>
-          <p className="mt-6 text-lg leading-relaxed text-ink/85">
-            Throughout the year, we host intentional gatherings centered around worship, prayer and
-            seeking the presence of God.
-          </p>
-          <p className="mt-4 text-lg leading-relaxed text-ink/85">
-            These gatherings create space for spiritual renewal, corporate prayer, authentic worship
-            and fellowship.
-          </p>
-          <p className="mt-6 text-dim">
-            Upcoming gathering dates and details will be posted as they become available.
-          </p>
+      <Section id="worship">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div data-reveal="0">
+            <Kicker>Worship &amp; Prayer Gatherings</Kicker>
+            <h2 className="display lit mt-4 text-4xl sm:text-6xl">A place to seek His presence</h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink/85">
+              Throughout the year, we host intentional gatherings centered around worship, prayer and
+              seeking the presence of God.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-ink/85">
+              These gatherings create space for spiritual renewal, corporate prayer, authentic worship
+              and fellowship.
+            </p>
+            <p className="mt-6 text-dim">
+              Upcoming gathering dates and details will be posted as they become available.
+            </p>
+          </div>
+          <GatheringGallery />
         </div>
       </Section>
 

@@ -34,7 +34,7 @@ export default function WhoWeAre() {
           <div className="panel px-7 py-10 sm:px-10" data-reveal="0">
             <Kicker>1 Peter 1:16 KJV</Kicker>
             <blockquote className="scripture mt-5 text-2xl leading-snug text-bone sm:text-[2rem]">
-              “Because it is written, Be ye holy; for I am holy.”
+              “Because it is written, Be ye <span className="lit-blue">holy</span>; for I am <span className="lit-blue">holy</span>.”
             </blockquote>
             <div className="hairline my-7" />
             <p className="text-lg leading-relaxed text-ink/85">
