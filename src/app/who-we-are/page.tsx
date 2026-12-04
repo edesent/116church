@@ -87,28 +87,6 @@ export default function WhoWeAre() {
         </div>
       </Section>
 
-      {/* how it began — their own announcement */}
-      <Section tint>
-        <div className="grid gap-10 sm:grid-cols-[0.8fr_1.2fr]">
-          <div data-reveal="0">
-            <Kicker>How 1:16 began</Kicker>
-            <h2 className="display lit mt-4 text-3xl sm:text-5xl">{story.heading}</h2>
-            <p className="scripture mt-8 border-l-2 border-flame pl-5 text-lg leading-relaxed text-bone">
-              “{story.verse.text}”
-              <span className="carved mt-3 block text-[0.6rem] text-flame-bright">{story.verse.ref}</span>
-            </p>
-          </div>
-          <div data-reveal="1">
-            {story.paragraphs.map((t, i) => (
-              <p key={i} className={`leading-relaxed ${i ? "mt-5 text-dim" : "text-lg text-ink/90"}`}>
-                {t}
-              </p>
-            ))}
-            <p className="mt-7 text-lg font-semibold leading-relaxed text-bone">{story.close}</p>
-          </div>
-        </div>
-      </Section>
-
       {/* 6 · Our Leadership */}
       <Section id="leadership">
         <Founders full />
