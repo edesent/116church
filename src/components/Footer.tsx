@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import Wordmark from "./Wordmark";
 import Phone from "./Phone";
 import { SocialDots } from "./Socials";
 import { church, gathering, nav } from "@/lib/site";
@@ -12,7 +13,7 @@ export default function Footer() {
         <div className="flex items-start gap-4">
           <Logo className="h-14 w-14 shrink-0 object-contain" />
           <div>
-            <p className="display text-2xl text-bone">1:16 Church</p>
+            <Wordmark className="h-auto w-44 object-contain" />
             <p className="carved mt-2 text-[0.62rem] text-dim">
               {church.city}, {church.stateCode} {church.zip}
             </p>

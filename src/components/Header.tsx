@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import Wordmark from "./Wordmark";
 import { church, nav } from "@/lib/site";
 
 /**
@@ -35,12 +36,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3" aria-label={`${church.name} home`}>
             <Logo className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" priority />
-            <span className="leading-none">
-              <span className="display block text-xl text-bone sm:text-2xl">1:16 Church</span>
-              <span className="carved mt-1 block text-[0.5rem] text-dim sm:text-[0.58rem]">
-                Henderson, North Carolina
-              </span>
-            </span>
+            <Wordmark className="h-auto w-[7.5rem] object-contain sm:w-[10rem]" priority />
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
