@@ -16,13 +16,9 @@ export const lines = {
 };
 
 export const values = [
-  { name: "Christ-Centered", text: "Jesus Christ is the foundation of everything we do." },
-  { name: "Biblical Truth", text: "The Word of God is our authority and guide." },
-  { name: "Holiness", text: "Living a life surrendered and set apart for God." },
-  { name: "Discipleship", text: "Developing spiritually mature believers who make disciples." },
+  { name: "Biblical Truth", text: "The Word of God is our authority and GPS." },
   { name: "Prayer & Worship", text: "Cultivating an authentic relationship with God." },
   { name: "Unity", text: "Walking together as one body with one Kingdom purpose." },
-  { name: "Servanthood", text: "Demonstrating the love of Christ through service and community outreach." },
 ];
 
 /** Home page, "Be a Part of the Vision". */
