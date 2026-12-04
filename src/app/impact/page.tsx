@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import InterestForm from "@/components/InterestForm";
-import { Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
+import { Buttons, Cards, Head, Kicker, PageHero, Photo, Section } from "@/components/ui";
 import { beTheImpact, impactAreas, impactNumbers } from "@/lib/content";
 import { initiatives } from "@/lib/site";
 import { fmtDay } from "@/lib/schedule";
@@ -43,7 +44,7 @@ export default function Impact() {
 
       {/* 2 · Our Heart for the Community */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div data-reveal="0">
             <Kicker>Our Heart for the Community</Kicker>
             <h2 className="display lit mt-4 text-4xl sm:text-6xl">
@@ -53,18 +54,21 @@ export default function Impact() {
               <br />
               <span className="lit-blue">Impacting lives.</span>
             </h2>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed text-ink/90" data-reveal="1">
-            <p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/90">
               Our heart is to build meaningful relationships within Henderson, NC, and surrounding
               communities while learning and understanding the physical, spiritual and practical needs
               of the people we are called to serve.
             </p>
-            <p>
+            <p className="mt-4 text-lg leading-relaxed text-ink/90">
               Through intentional outreach, evangelism and community partnerships, we desire to bring
               hope, encouragement and the love of Christ to individuals and families.
             </p>
           </div>
+          <Photo
+            src="/photos/community-serving.jpg"
+            alt="Volunteers unloading boxes of food from a truck together"
+            focus="50% 35%"
+          />
         </div>
       </Section>
 
@@ -81,7 +85,17 @@ export default function Impact() {
         <Head kicker="Impact in Motion" title="See what we’re doing in the community" />
         <div className="mt-10 space-y-6">
           {current.map((i) => (
-            <article key={i.id} className="panel overflow-hidden" data-reveal="0">
+            <article key={i.id} className={`panel overflow-hidden ${i.flyer ? "grid lg:grid-cols-[0.8fr_1.2fr]" : ""}`} data-reveal="0">
+              {i.flyer ? (
+                <Image
+                  src={i.flyer}
+                  alt={`${i.name} flyer. ${i.line}`}
+                  width={1199}
+                  height={1312}
+                  sizes="(min-width: 1024px) 460px, 100vw"
+                  className="h-full w-full bg-black object-contain"
+                />
+              ) : null}
               <div className="px-7 py-9 sm:px-10">
                 <p className="display text-4xl text-bone">{i.name}</p>
                 <p className="mt-2 text-lg text-ink/90">{i.line}</p>
@@ -115,6 +129,7 @@ export default function Impact() {
                     </ul>
                   </div>
                 </div>
+                <Buttons className="mt-8" items={[{ href: "#serve", label: "Get Involved" }]} />
               </div>
             </article>
           ))}

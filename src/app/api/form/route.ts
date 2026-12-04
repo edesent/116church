@@ -8,9 +8,10 @@ import { church } from "@/lib/site";
  * labels, options) are described in src/lib/forms.ts; add one there and it
  * works here with no change.
  *
- * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
- * they reach the pastor's phone in seconds. Until that is set the endpoint
- * answers 503 and the form honestly tells people to call the church.
+ * Messages are emailed to FORM_TO through Resend (RESEND_API_KEY, the shared
+ * DFD key; the From must stay @dfd.llc) and/or posted to FORM_WEBHOOK_URL, a
+ * Slack or Teams incoming webhook. With neither set the endpoint answers 503
+ * and the form honestly says it is not connected yet.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
  * seconds old, a honeypot field, a per-IP rate limit, an allowlist of fields,
@@ -21,7 +22,7 @@ import { church } from "@/lib/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || "";
+const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || process.env.RESEND_API_KEY || "";
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 1000 * 60 * 60 * 6;
 
@@ -145,8 +146,13 @@ export async function POST(request: Request) {
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
 
+  // Delivery: email (Resend) when FORM_TO and RESEND_API_KEY are set, and/or a
+  // Slack/Teams webhook when FORM_WEBHOOK_URL is set. With neither, say so.
   const webhook = process.env.FORM_WEBHOOK_URL;
-  if (!webhook) {
+  const key = process.env.RESEND_API_KEY;
+  const to = (process.env.FORM_TO || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const byEmail = Boolean(key && to.length);
+  if (!webhook && !byEmail) {
     return NextResponse.json(
       {
         error:
@@ -156,13 +162,41 @@ export async function POST(request: Request) {
     );
   }
 
+  const replyTo = clean(body.email, 140);
   try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: built.text }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
+    const sends: Promise<Response>[] = [];
+    if (byEmail) {
+      sends.push(
+        fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            // Only @dfd.llc is verified on this Resend account; don't change the domain.
+            from: process.env.FORM_FROM || `${church.name} website <forms@dfd.llc>`,
+            to,
+            reply_to: replyTo && okEmail(replyTo) ? replyTo : undefined,
+            subject: `${def!.subject} — ${church.name} website`,
+            // The message is written in Slack markup; strip it for plain email.
+            text: built.text.replace(/^\*(.+?)\*( |$)/gm, "$1:$2").replace(/^>/gm, "    ").replace(/:\n {4}/g, ":\n    "),
+          }),
+        }),
+      );
+    }
+    if (webhook) {
+      sends.push(
+        fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: built.text }),
+        }),
+      );
+    }
+    const results = await Promise.all(sends);
+    const bad = results.find((r) => !r.ok);
+    if (bad) {
+      console.error("form delivery failed", bad.status, await bad.text().catch(() => ""));
+      throw new Error(String(bad.status));
+    }
   } catch {
     return NextResponse.json(
       { error: "We couldn’t send that just now. Please message us on Facebook or call instead." },

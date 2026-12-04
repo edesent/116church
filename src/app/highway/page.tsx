@@ -26,7 +26,7 @@ export default function TheHighway() {
     {
       kicker: "1:16 YouTube Channel",
       title: "Watch on YouTube",
-      art: media.shorts[0].poster,
+      art: "/photos/community-bible.jpg",
       alt: "1:16 on YouTube",
       body: <Ticks items={youtubeList} cols={2} />,
       intro: "Connect with us on YouTube to access:",

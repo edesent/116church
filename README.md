@@ -80,10 +80,24 @@ Old addresses (`/visit`, `/about`, `/watch`, `/contact`) redirect in `next.confi
 
 Seven forms (Foundational Team, Vision Partner, community need, serve, prayer, connect,
 Scoop sign-up) are all drawn by `src/components/InterestForm.tsx` from `src/lib/forms.ts` and
-post to `/api/form`. They are delivered to `FORM_WEBHOOK_URL` (a Slack or Teams incoming
-webhook) — **not set yet**, so every form currently answers "our online form isn’t connected
-yet". Prayer requests must go to a private channel only leaders and the prayer team can see.
-The Scoop sign-up collects consent for email and text but nothing sends automatically.
+post to `/api/form`. "Pick several" questions are a dropdown tick list and yes/no questions are
+a dropdown, to keep the forms short.
+
+Each submission is **emailed** through Resend to the address(es) in the `FORM_TO` env var on
+Vercel (comma-separated). During the demo that is Eli’s inbox; at go-live change it to the
+church’s address (`npx vercel env rm FORM_TO production`, then `env add`, then redeploy).
+`RESEND_API_KEY` is the shared DFD key linked to this project, so the From address must stay
+`@dfd.llc`. Replies go to the person who filled in the form. Setting `FORM_WEBHOOK_URL` as well
+also posts each one to a Slack or Teams channel. Prayer requests should go only to an inbox
+leaders and the prayer team can see. The Scoop sign-up collects consent for email and text but
+nothing sends automatically.
+
+### Photos
+
+`public/photos/community-*.jpg` are free Unsplash-licensed photographs, added because the church
+asked for more pictures and more nationalities in the community sections. They are never
+captioned as members. Replace them with the church’s own photos as they arrive.
+`coat-drive.jpg` is the church’s own flyer. The favicon (`src/app/icon.png`) is their badge.
 
 ### Waiting on the church
 
@@ -91,9 +105,9 @@ The Scoop sign-up collects consent for email and text but nothing sends automati
 2. Official Tithe.ly giving link (the Square card page stands in as "Give Online").
 3. GroupMe invitation link (the button asks for an invite meanwhile).
 4. Official ministry email address.
-5. Coat drive date, location and flyer.
+5. Coat drive date and location (the flyer is in).
 6. The original Open Arms logo file — the one on the site is cut from their announcement video.
-7. Where form submissions should be delivered.
+7. The address form submissions should go to at go-live.
 
 ## Confirm with the church
 

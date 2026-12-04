@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { StayConnected } from "@/components/Blocks";
 import InterestForm from "@/components/InterestForm";
-import { Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
+import { Cards, Head, Kicker, PageHero, Photo, Section } from "@/components/ui";
 import { buildingToward, lines, ministryAreas, visionPartners } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -35,21 +35,28 @@ export default function Foundation() {
 
       {/* 2 · Building With Purpose */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div data-reveal="0">
             <Kicker>Building With Purpose</Kicker>
             <h2 className="display lit mt-4 text-4xl sm:text-6xl">The beginning of something greater</h2>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed" data-reveal="1">
-            <p className="text-ink/90">
+            <p className="mt-6 text-lg leading-relaxed text-ink/90">
               We are currently in the foundational stages of establishing 1:16 Church. This season is
               about laying spiritual and practical foundations, developing ministry teams, building
               relationships and preparing for what God has called us to do.
             </p>
-            <p className="border-l-2 border-flame pl-5 text-bone">
+            <p className="mt-5 border-l-2 border-flame pl-5 text-lg leading-relaxed text-bone">
               We are looking for individuals who have a heart for God, a willingness to serve and a
               desire to grow alongside us as we establish the ministry.
             </p>
+          </div>
+          <div className="mx-auto w-full max-w-sm">
+            <Photo
+              shape="tall"
+              src="/photos/community-prayer.jpg"
+              alt="Men and women joining hands to pray together"
+              focus="50% 45%"
+              sizes="(min-width: 1024px) 384px, 100vw"
+            />
           </div>
         </div>
       </Section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Founders, Partnership } from "@/components/Blocks";
 import Mile from "@/components/Mile";
-import { Buttons, Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
+import { Buttons, Cards, Head, Kicker, PageHero, Photo, Section } from "@/components/ui";
 import { lines, values } from "@/lib/content";
 import { verses } from "@/lib/site";
 
@@ -54,6 +54,18 @@ export default function WhoWeAre() {
           </div>
         </div>
       </Section>
+
+      <div className="px-5">
+        <div className="mx-auto max-w-6xl">
+          <Photo
+            shape="band"
+            src="/photos/community-bible.jpg"
+            alt="People seated side by side with an open Bible and hands clasped in prayer"
+            focus="50% 60%"
+            sizes="(min-width: 1152px) 1152px, 100vw"
+          />
+        </div>
+      </div>
 
       {/* 3 + 4 · Mission and Vision */}
       <Section tint>

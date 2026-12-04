@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Highway from "./Highway";
@@ -191,5 +192,35 @@ export function Section({
     >
       <div className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"}`}>{children}</div>
     </section>
+  );
+}
+
+/**
+ * A photograph set into the page: thin lit edge, soft blue glow behind it.
+ * `shape` picks the crop. Photos named community-* are licensed stock, used to
+ * picture the kind of community 1:16 is reaching — they are never captioned as
+ * members. Swap in the church's own photos as they come.
+ */
+export function Photo({
+  src,
+  alt,
+  shape = "wide",
+  focus = "center",
+  sizes = "(min-width: 1024px) 540px, 100vw",
+}: {
+  src: string;
+  alt: string;
+  shape?: "wide" | "tall" | "band";
+  focus?: string;
+  sizes?: string;
+}) {
+  const ratio = shape === "tall" ? "aspect-[4/5]" : shape === "band" ? "aspect-[4/3] sm:aspect-[21/8]" : "aspect-[3/2]";
+  return (
+    <figure className="relative" data-reveal="1">
+      <div className="absolute -inset-3 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(31,123,255,0.32),rgba(31,123,255,0)_70%)] blur-xl" />
+      <div className={`relative ${ratio} overflow-hidden border border-[rgba(111,211,255,0.3)]`}>
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: focus }} />
+      </div>
+    </figure>
   );
 }

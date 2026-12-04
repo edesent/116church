@@ -4,7 +4,7 @@ import Highway from "@/components/Highway";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
 import { SocialDots } from "@/components/Socials";
-import { Buttons, Cards, Head, Kicker, Section, Ticks } from "@/components/ui";
+import { Buttons, Cards, Head, Kicker, Photo, Section, Ticks } from "@/components/ui";
 import { gatherings, involved, lines } from "@/lib/content";
 
 export default function Home() {
@@ -68,16 +68,11 @@ export default function Home() {
             </p>
             <Buttons className="mt-8" items={[{ href: "/who-we-are", label: "Learn More About Us" }]} />
           </div>
-          <div className="panel px-7 py-9 sm:px-10 sm:py-11" data-reveal="1">
-            <Kicker>1 Peter 1:16 KJV</Kicker>
-            <blockquote className="scripture mt-5 text-2xl leading-snug text-bone sm:text-4xl">
-              “Because it is written, Be ye holy; for I am holy.”
-            </blockquote>
-            <div className="hairline my-7" />
-            <p className="leading-relaxed text-dim">
-              Our name represents God’s call for His people to live a life set apart for Him.
-            </p>
-          </div>
+          <Photo
+            src="/photos/community-talking.jpg"
+            alt="A small group of men and women in conversation outdoors"
+            focus="50% 40%"
+          />
         </div>
       </Section>
 
@@ -114,26 +109,31 @@ export default function Home() {
 
       {/* ——— 5 · Gather With Us ——— */}
       <Section tint wide>
-        <div data-reveal="0">
-          <Kicker>Gather With Us</Kicker>
-          <h2 className="display lit mt-4 text-4xl sm:text-6xl">
-            Grow in the Word.
-            <br />
-            Gather in His presence.
-          </h2>
-          <div className="mt-8">
-            <Ticks items={gatherings} />
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div data-reveal="0">
+            <Kicker>Gather With Us</Kicker>
+            <h2 className="display lit mt-4 text-4xl sm:text-6xl">
+              Grow in the Word.
+              <br />
+              Gather in His presence.
+            </h2>
+            <div className="mt-8">
+              <Ticks items={gatherings} />
+            </div>
+            <Buttons className="mt-9" items={[{ href: "/gather", label: "Explore Our Gatherings" }]} />
           </div>
-          <Buttons className="mt-9" items={[{ href: "/gather", label: "Explore Our Gatherings" }]} />
-        </div>
-        <div className="mt-14">
           <NextGathering />
         </div>
       </Section>
 
       {/* ——— 6 · 1:16 Impact ——— */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <Section wide>
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <Photo
+            src="/photos/community-serving.jpg"
+            alt="Volunteers unloading boxes of food from a truck together"
+            focus="50% 35%"
+          />
           <div data-reveal="0">
             <Kicker>1:16 Impact</Kicker>
             <h2 className="display lit mt-4 text-5xl sm:text-7xl">
@@ -141,9 +141,7 @@ export default function Home() {
               <br />
               <span className="lit-blue">beyond the walls.</span>
             </h2>
-          </div>
-          <div data-reveal="1">
-            <p className="text-lg leading-relaxed text-ink/85">
+            <p className="mt-6 text-lg leading-relaxed text-ink/85">
               1:16 Impact is our community outreach initiative dedicated to serving our community,
               meeting real needs and demonstrating the love of Christ beyond the walls of the church.
             </p>

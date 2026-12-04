@@ -293,7 +293,7 @@ export const initiatives: Initiative[] = [
     where: "",
     needs: ["New or gently used coats, all sizes"],
     ways: ["Donate a coat", "Volunteer to collect and distribute", "Spread the word"],
-    flyer: "",
+    flyer: "/photos/coat-drive.jpg",
   },
 ];
 
