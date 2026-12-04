@@ -40,7 +40,7 @@ export default function Home() {
 
         <div className="mx-auto flex min-h-[88vh] max-w-5xl flex-col items-center justify-center px-5 pb-16 pt-10 text-center sm:pb-24 sm:pt-20">
           <h1 className="display lit text-[3rem] leading-[0.92] sm:text-[7.5rem]">
-            <span className="rise block">Called to holiness.</span>
+            <span className="rise block">Highway to holiness.</span>
             <span className="rise rise-2 lit-blue flicker block">Set apart for purpose.</span>
           </h1>
 
@@ -48,14 +48,9 @@ export default function Home() {
             Welcome to 1:16 Church, a Christ-centered ministry being established in Henderson, NC.
           </p>
 
-          <p className="carved mt-7 text-[0.62rem] leading-loose text-flame-bright sm:text-sm">
-            {lines.three.map((l, i) => (
-              <span key={l} className="block sm:inline">
-                {i ? <span className="hidden px-3 text-[#44597a] sm:inline">|</span> : null}
-                {l}
-              </span>
-            ))}
-            <span className="mt-1 block text-[0.58rem] text-[#a8c2de] sm:text-xs">{lines.refs}</span>
+          <p className="mt-7 flex w-full max-w-xl items-center justify-between gap-6 px-2">
+            <span className="time text-sm font-bold text-bone sm:text-lg">1 Peter 1:16</span>
+            <span className="time text-sm font-bold text-bone sm:text-lg">Isaiah 35:8</span>
           </p>
 
           <Buttons
