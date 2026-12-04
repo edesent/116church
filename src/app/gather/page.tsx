@@ -109,32 +109,20 @@ export default function Gather() {
 
       {/* 4 · Worship & Prayer Gatherings */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div data-reveal="0">
-            <Kicker>Worship &amp; Prayer Gatherings</Kicker>
-            <h2 className="display lit mt-4 text-4xl sm:text-6xl">A place to seek His presence</h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink/85">
-              Throughout the year, we host intentional gatherings centered around worship, prayer and
-              seeking the presence of God.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-ink/85">
-              These gatherings create space for spiritual renewal, corporate prayer, authentic worship
-              and fellowship.
-            </p>
-            <p className="mt-6 text-dim">
-              Upcoming gathering dates and details will be posted as they become available.
-            </p>
-          </div>
-          <figure className="panel overflow-hidden" data-reveal="1">
-            <Image
-              src="/photos/bible-study-room.webp"
-              alt="The room at a 1:16 Church gathering, with the teaching on the screen"
-              width={1200}
-              height={800}
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <figcaption className="px-5 py-3 text-sm text-dim">From a 1:16 gathering in Henderson.</figcaption>
-          </figure>
+        <div data-reveal="0">
+          <Kicker>Worship &amp; Prayer Gatherings</Kicker>
+          <h2 className="display lit mt-4 text-4xl sm:text-6xl">A place to seek His presence</h2>
+          <p className="mt-6 text-lg leading-relaxed text-ink/85">
+            Throughout the year, we host intentional gatherings centered around worship, prayer and
+            seeking the presence of God.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-ink/85">
+            These gatherings create space for spiritual renewal, corporate prayer, authentic worship
+            and fellowship.
+          </p>
+          <p className="mt-6 text-dim">
+            Upcoming gathering dates and details will be posted as they become available.
+          </p>
         </div>
       </Section>
 
