@@ -114,31 +114,17 @@ export default function Home() {
 
       {/* ——— 5 · Gather With Us ——— */}
       <Section tint wide>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="relative mx-auto w-full max-w-[24rem]" data-reveal="0">
-            <div className="absolute -inset-3 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(31,123,255,0.4),rgba(31,123,255,0)_70%)] blur-xl" />
-            <LoopVideo
-              className="aspect-[15/22] w-full border border-[rgba(111,211,255,0.3)] object-cover"
-              src="/video/study-loop.mp4"
-              poster="/photos/study-teaching.jpg"
-              label="Teaching at a 1:16 Saturday night Bible study"
-            />
-            <p className="time absolute left-0 top-4 bg-flame px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
-              Saturday Bible study
-            </p>
+        <div data-reveal="0">
+          <Kicker>Gather With Us</Kicker>
+          <h2 className="display lit mt-4 text-4xl sm:text-6xl">
+            Grow in the Word.
+            <br />
+            Gather in His presence.
+          </h2>
+          <div className="mt-8">
+            <Ticks items={gatherings} />
           </div>
-          <div data-reveal="1">
-            <Kicker>Gather With Us</Kicker>
-            <h2 className="display lit mt-4 text-4xl sm:text-6xl">
-              Grow in the Word.
-              <br />
-              Gather in His presence.
-            </h2>
-            <div className="mt-8">
-              <Ticks items={gatherings} />
-            </div>
-            <Buttons className="mt-9" items={[{ href: "/gather", label: "Explore Our Gatherings" }]} />
-          </div>
+          <Buttons className="mt-9" items={[{ href: "/gather", label: "Explore Our Gatherings" }]} />
         </div>
         <div className="mt-14">
           <NextGathering />
