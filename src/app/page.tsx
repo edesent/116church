@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { Founders, Partnership, StayConnected } from "@/components/Blocks";
 import Highway from "@/components/Highway";
-import LoopVideo from "@/components/LoopVideo";
 import Mile from "@/components/Mile";
 import NextGathering from "@/components/NextGathering";
 import { SocialDots } from "@/components/Socials";
 import { Buttons, Cards, Head, Kicker, Section, Ticks } from "@/components/ui";
-import { gatherings, highwayFeatures, involved, lines } from "@/lib/content";
-import { manna } from "@/lib/site";
-import { fmtDay } from "@/lib/schedule";
+import { gatherings, involved, lines } from "@/lib/content";
 
 export default function Home() {
   return (
