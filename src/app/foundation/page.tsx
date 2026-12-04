@@ -53,8 +53,8 @@ export default function Foundation() {
             <Photo
               shape="tall"
               src="/photos/community-prayer.jpg"
-              alt="Men and women joining hands to pray together"
-              focus="50% 45%"
+              alt="Members of 1:16 Church joining hands to pray together"
+              focus="50% 30%"
               sizes="(min-width: 1024px) 384px, 100vw"
             />
           </div>
