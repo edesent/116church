@@ -49,7 +49,6 @@ function Frame({ label, tall }: { label: string; tall?: boolean }) {
  * frame so the layout is settled and nothing is invented.
  */
 export function Founders({ full }: { full?: boolean }) {
-  const ready = founders.people.some((p) => p.name);
   return (
     <div>
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center">
