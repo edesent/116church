@@ -168,43 +168,6 @@ export default function Home() {
         <Founders />
       </Section>
 
-      {/* ——— 8 · The Highway ——— */}
-      <Section tint wide>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div data-reveal="0">
-            <Kicker>The Highway · Media &amp; Resources</Kicker>
-            <h2 className="display lit mt-4 text-5xl sm:text-7xl">The Highway</h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink/85">
-              A digital space dedicated to spiritual growth, discipleship, biblical teaching and
-              encouragement.
-            </p>
-            <ul className="mt-7 flex flex-wrap gap-2.5">
-              {highwayFeatures.map((f) => (
-                <li
-                  key={f.name}
-                  className={`time border px-3.5 py-2 text-sm font-semibold ${
-                    f.live ? "border-flame-bright bg-[rgba(31,123,255,0.2)] text-bone" : "border-[var(--hair)] text-dim"
-                  }`}
-                >
-                  {f.name}
-                </li>
-              ))}
-            </ul>
-            <Buttons className="mt-9" items={[{ href: "/highway", label: "Get on The Highway" }]} />
-          </div>
-          <div className="panel flex flex-col justify-between px-7 py-9 sm:px-10" data-reveal="1">
-            <div>
-              <Kicker>Monday Manna · {fmtDay(manna.date, { month: "long", day: "numeric" })}</Kicker>
-              <p className="display mt-4 text-3xl text-bone sm:text-4xl">{manna.title}</p>
-              <p className="scripture mt-5 text-xl leading-relaxed text-ink/90">{manna.text}</p>
-            </div>
-            <p className="mt-8 text-sm leading-relaxed text-dim">
-              A little spiritual nourishment to start your week, every Monday.
-            </p>
-          </div>
-        </div>
-      </Section>
-
       {/* ——— 9 · Kingdom Partnership ——— */}
       <Section>
         <Partnership />
