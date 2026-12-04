@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import LiteEmbed from "@/components/LiteEmbed";
 import LoopVideo from "@/components/LoopVideo";
 import NextGathering from "@/components/NextGathering";
