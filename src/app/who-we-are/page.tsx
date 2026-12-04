@@ -60,8 +60,8 @@ export default function WhoWeAre() {
           <Photo
             shape="band"
             src="/photos/community-bible.jpg"
-            alt="People seated side by side with an open Bible and hands clasped in prayer"
-            focus="50% 60%"
+            alt="Members of 1:16 Church gathered in prayer outdoors"
+            focus="50% 45%"
             sizes="(min-width: 1152px) 1152px, 100vw"
           />
         </div>
