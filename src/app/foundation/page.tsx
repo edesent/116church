@@ -74,10 +74,6 @@ export default function Foundation() {
             </p>
           }
         />
-        <p className="carved mt-12 text-[0.66rem] text-flame-bright">Foundational ministry areas</p>
-        <div className="mt-5">
-          <Cards items={ministryAreas} cta={{ label: "Express interest", href: "#interest" }} />
-        </div>
       </Section>
 
       {/* 4 · Foundational Team Interest Form */}
