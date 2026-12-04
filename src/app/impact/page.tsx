@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import InterestForm from "@/components/InterestForm";
-import { Buttons, Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
+import { Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
 import { beTheImpact, impactAreas, impactNumbers } from "@/lib/content";
 import { initiatives } from "@/lib/site";
 import { fmtDay } from "@/lib/schedule";
