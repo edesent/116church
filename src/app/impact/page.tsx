@@ -66,7 +66,7 @@ export default function Impact() {
           </div>
           <Photo
             src="/photos/community-serving.jpg"
-            alt="Volunteers unloading boxes of food from a truck together"
+            alt="1:16 Church volunteers loading supplies together"
             focus="50% 35%"
           />
         </div>
