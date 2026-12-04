@@ -82,19 +82,11 @@ export default function Impact() {
         <Head kicker="Impact in Motion" title="See what we’re doing in the community" />
         <div className="mt-10 space-y-6">
           {current.map((i) => (
-            <article key={i.id} className="panel grid overflow-hidden lg:grid-cols-[0.85fr_1.15fr]" data-reveal="0">
-              {i.flyer ? (
-                <Image src={i.flyer} alt={`${i.name} flyer`} width={1000} height={1000} className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex flex-col justify-between bg-[radial-gradient(ellipse_100%_80%_at_0%_0%,rgba(31,123,255,0.55),rgba(6,10,20,0)_70%),linear-gradient(180deg,#0b1730,#05070d)] px-7 py-9 sm:px-10">
-                  <p className="time text-xs font-bold uppercase tracking-[0.16em] text-flame-pale">Featured initiative</p>
-                  <p className="display lit mt-10 text-5xl leading-[0.92] sm:text-6xl">{i.name}</p>
-                  <p className="scripture mt-6 text-xl text-bone">{i.line}</p>
-                </div>
-              )}
+            <article key={i.id} className="panel overflow-hidden" data-reveal="0">
               <div className="px-7 py-9 sm:px-10">
-                {i.flyer ? <p className="display text-4xl text-bone">{i.name}</p> : null}
-                <p className="text-lg leading-relaxed text-ink/90">{i.description}</p>
+                <p className="display text-4xl text-bone">{i.name}</p>
+                <p className="mt-2 text-lg text-ink/90">{i.line}</p>
+                <p className="mt-4 text-lg leading-relaxed text-ink/90">{i.description}</p>
                 <dl className="mt-7 grid gap-px overflow-hidden border border-[var(--hair)] bg-[var(--hair)] sm:grid-cols-2">
                   {[
                     ["Date and time", i.date ? `${fmtDay(i.date)}${i.time ? ` · ${i.time}` : ""}` : "To be announced"],
@@ -124,7 +116,6 @@ export default function Impact() {
                     </ul>
                   </div>
                 </div>
-                <Buttons className="mt-8" items={[{ href: "#serve", label: "Get Involved" }]} />
               </div>
             </article>
           ))}
