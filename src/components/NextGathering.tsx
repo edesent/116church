@@ -41,8 +41,8 @@ export default function NextGathering() {
       </p>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/visit" className="btn btn-flame text-sm">
-          Plan your visit
+        <Link href="/connect" className="btn btn-flame text-sm">
+          Join us for Bible study
         </Link>
         <a href={church.facebook} className="btn btn-ghost text-sm" rel="noreferrer">
           Dates on Facebook

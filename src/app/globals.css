@@ -187,6 +187,49 @@ body {
     box-shadow: 0 0 0 3px rgba(31, 123, 255, 0.18);
   }
 
+  /* Pick-one / pick-several answers on the forms: a row of tappable chips. */
+  .chip {
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(111, 211, 255, 0.28);
+    background: rgba(4, 8, 16, 0.6);
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover span {
+    border-color: var(--flame-bright);
+  }
+  .chip input:checked + span {
+    background: var(--flame);
+    border-color: var(--flame-bright);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--flame-bright);
+    outline-offset: 3px;
+  }
+
+  /* The 1:16 Scoop wordmark: a tilted, lit sticker, so it reads as its own thing. */
+  .scoop-mark {
+    display: inline-block;
+    transform: rotate(-3deg);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: #03101f;
+    background: linear-gradient(180deg, #fff, var(--flame-bright));
+    padding: 0.5rem 1.1rem 0.4rem;
+    box-shadow: 6px 6px 0 var(--flame), 0 0 40px rgba(31, 123, 255, 0.5);
+  }
+
   /* Scroll reveals. Content is visible without JavaScript. */
   .js [data-reveal]:not([data-in]) {
     opacity: 0;

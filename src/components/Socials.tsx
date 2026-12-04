@@ -1,6 +1,8 @@
-import { socials } from "@/lib/site";
+import { church, socials } from "@/lib/site";
 
-const paths: Record<(typeof socials)[number]["id"], string> = {
+const paths: Record<(typeof socials)[number]["id"] | "podcast", string> = {
+  podcast:
+    "M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.900V21h-2v-2.100A7 7 0 0 1 5 12z",
   facebook:
     "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.200-.1-2.300-.1-2.300 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21z",
   instagram:
@@ -40,10 +42,13 @@ export function SocialDots({ className = "" }: { className?: string }) {
 }
 
 /** The full list: where each account is and what goes up there. */
-export default function Socials() {
+export default function Socials({ podcast }: { podcast?: boolean }) {
+  const list = podcast
+    ? [...socials, { id: "podcast" as const, label: "1:16 Podcast", handle: "On YouTube", href: church.podcast, what: "Conversations beyond the gathering" }]
+    : socials;
   return (
-    <ul className="grid gap-px overflow-hidden border border-[var(--hair)] bg-[var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
-      {socials.map((s) => (
+    <ul className={`grid gap-px overflow-hidden border border-[var(--hair)] bg-[var(--hair)] sm:grid-cols-2 ${podcast ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+      {list.map((s) => (
         <li key={s.id} className="bg-[#070b15]">
           <a
             href={s.href}

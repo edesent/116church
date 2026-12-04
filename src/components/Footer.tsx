@@ -16,7 +16,9 @@ export default function Footer() {
             <p className="carved mt-2 text-[0.62rem] text-dim">
               {church.city}, {church.stateCode} {church.zip}
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-dim">{church.tagline}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-dim">
+              A Call to Holiness | A Life Set Apart | Walking the Highway of Holiness
+            </p>
           </div>
         </div>
 
@@ -27,10 +29,10 @@ export default function Footer() {
           </p>
           <p className="mt-1 text-sm text-dim">{gathering.where}</p>
           <p className="mt-4 text-sm text-dim">
-            Dates go up on{" "}
-            <a href={church.facebook} className="link-u text-flame-bright" rel="noreferrer">
-              our Facebook page
-            </a>
+            Dates and locations are on{" "}
+            <Link href="/gather#scoop" className="link-u text-flame-bright">
+              the 1:16 Scoop
+            </Link>
             .
           </p>
         </div>
@@ -46,7 +48,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 border-t border-[var(--hair)] pt-6 sm:flex-row sm:justify-between">
         <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          {nav.map((n) => (
+          {[{ href: "/", label: "Home" }, ...nav].map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="carved text-[0.6rem] text-dim hover:text-flame-bright">
                 {n.label}

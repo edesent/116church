@@ -18,7 +18,7 @@ So the site **is** that road:
 
 - `src/components/Highway.tsx` draws it — asphalt running away to a lit horizon with their
   blue flame standing up both shoulders. It remains the illustrated home-page hero, while
-  `/visit` now uses authentic Bible-study footage from the church’s Facebook page.
+  every inner page opens on the same road (`PageHero` in `src/components/ui.tsx`).
 - `public/photos/logo.webp` is their real profile badge, downloaded from their official
   Facebook page. `src/components/Logo.tsx` renders that exact artwork in the header, hero,
   About page and footer. Do not replace it with the older vector interpretation.
@@ -42,56 +42,58 @@ Colours in `src/app/globals.css` are sampled off the logo: near-black `#05070d`,
   Re-download with `bash scripts/get-font.sh "<Family>" <weight>`. Don’t switch to `next/font/google`.
 - **Times are set in the sans** (`.time` class), never in a display serif.
 
+## The pages (the church's own outline, December 2026)
+
+The structure, section order, headings and nearly all wording come from the outline the
+church sent. Their words are used as written; do not reword them.
+
+| Page | Route | File |
+| --- | --- | --- |
+| Home | `/` | `src/app/page.tsx` |
+| Who We Are | `/who-we-are` | `src/app/who-we-are/page.tsx` |
+| Gather With Us (Bible studies, 1:16 Kids, the 1:16 Scoop) | `/gather` | `src/app/gather/page.tsx` |
+| 1:16 Foundation (team + Vision Partner forms) | `/foundation` | `src/app/foundation/page.tsx` |
+| 1:16 Impact (outreach, community needs) | `/impact` | `src/app/impact/page.tsx` |
+| The Highway (YouTube, podcast, resources, prayer) | `/highway` | `src/app/highway/page.tsx` |
+| Give | `/give` | `src/app/give/page.tsx` |
+| Connect | `/connect` | `src/app/connect/page.tsx` |
+
+Old addresses (`/visit`, `/about`, `/watch`, `/contact`) redirect in `next.config.ts`.
+
 ## Where things live
 
 | To change… | Edit |
 | --- | --- |
-| The standing Bible Study line ("every other Saturday at 6:00 pm") | `gathering` in `src/lib/site.ts` |
-| **The next Bible Study date** | add it to `events` in `src/lib/site.ts` (see below) |
-| Online giving (Cash App tag, card link) | `giving` in `src/lib/site.ts` |
-| City, phone, Facebook, Instagram, TikTok, YouTube | `church` in `src/lib/site.ts` |
-| Pastors’ names (blank right now, on purpose) | `pastor` in `src/lib/site.ts` — fill it in and the About page shows it by itself |
-| The two verses | `verses` in `src/lib/site.ts` |
-| **The Watch page** (podcast episodes, TikTok clips, Shorts, Instagram reels) | `media` in `src/lib/site.ts` — copy an entry, change the id |
-| **This week’s Monday Manna** | `manna` in `src/lib/site.ts` (date, title, text) |
-| Social accounts and handles (footer, home, Watch) | `socials` in `src/lib/site.ts` |
-| "How 1:16 began" on the About page | `story` in `src/lib/site.ts` — their own announcement, word for word |
-| Navigation | `nav` in `src/lib/site.ts` |
-| Logo and authentic photos | `public/photos/`. Alt text sits beside each image where it is used |
+| **A gathering date, time or location** (they have no permanent building) | `events` in `src/lib/site.ts` — each has `start`, `time24`, `where`, optional `flyer`; it shows on the 1:16 Scoop and drops off the day after `endsOn` |
+| The standing Bible study line ("every other Saturday at 6:00 pm") | `gathering` in `src/lib/site.ts` |
+| **An outreach initiative** (coat drive: date, location, items needed, flyer) | `initiatives` in `src/lib/site.ts`; set `done: true` when finished |
+| **Founders: names, titles, bios, photos** | `founders` in `src/lib/site.ts` (photos in `public/photos/`) |
+| Giving: Cash App tag, **Tithe.ly link**, card link | `giving` in `src/lib/site.ts`. The QR code is drawn from the Cash App link automatically |
+| **GroupMe invitation link**, ministry email, phone, social accounts | `church` and `socials` in `src/lib/site.ts` |
+| Downloadable resources on The Highway | `resources` in `src/lib/site.ts` (PDFs in `public/resources/`) |
+| This week’s Monday Manna | `manna` in `src/lib/site.ts` |
+| Core values, ministry areas, vision-partner options, "building toward" milestones, impact numbers | `src/lib/content.ts` |
+| **A form's questions or options** | `src/lib/forms.ts` — one list drives both the page and the server check |
+| Menu | `nav` in `src/lib/site.ts` |
 
-### Adding the next Bible Study
+### Forms
 
-The home page and `/visit` show "The next one" with a real date whenever there is one in
-`events`, and fall back to "Every other Saturday · 6:00 pm · dates on Facebook" when there
-isn’t. Each entry removes itself the day after `endsOn`. To add the next one:
+Seven forms (Foundational Team, Vision Partner, community need, serve, prayer, connect,
+Scoop sign-up) are all drawn by `src/components/InterestForm.tsx` from `src/lib/forms.ts` and
+post to `/api/form`. They are delivered to `FORM_WEBHOOK_URL` (a Slack or Teams incoming
+webhook) — **not set yet**, so every form currently answers "our online form isn’t connected
+yet". Prayer requests must go to a private channel only leaders and the prayer team can see.
+The Scoop sign-up collects consent for email and text but nothing sends automatically.
 
-```ts
-{
-  id: "bible-study-2026-12-19",
-  title: "Bible Study",
-  start: "2026-12-19",
-  endsOn: "2026-12-19",
-  time24: "18:00",
-  summary: gathering.invitation,
-  href: "/visit",
-},
-```
+### Waiting on the church
 
-`services` in `site.ts` is deliberately **empty**. It generates a weekly rule, and the
-gathering is every *other* Saturday — a weekly rule would advertise the wrong date half the
-time. Dates go in `events` instead.
-
-## Video and social content
-
-- `/watch` gathers what they post: Remnant 116 episodes and Shorts (YouTube `@remnant116`),
-  Saturday clips (TikTok `@116.holiness`), reels (Instagram) and the latest Monday Manna.
-- Every player is `src/components/LiteEmbed.tsx`: a still or a title with a play button, and the
-  real YouTube/TikTok/Instagram player only loads when it is pressed. Don’t paste raw iframes.
-- `public/video/study-loop.mp4` is a silent 12-second loop cut from their own TikTok of the
-  21 November study (captions cropped off). `src/components/LoopVideo.tsx` plays it on the home page.
-- Episode and Short thumbnails in `public/photos/` are their own YouTube thumbnails.
-- Their flyer graphics (Monday Manna art, "One Kingdom. Two States.") are AI-made, so the site
-  sets their words in type instead of showing the images.
+1. Founders’ names, leadership titles, bios and professional photos (frames are in place).
+2. Official Tithe.ly giving link (the Square card page stands in as "Give Online").
+3. GroupMe invitation link (the button asks for an invite meanwhile).
+4. Official ministry email address.
+5. Coat drive date, location and flyer.
+6. The original Open Arms logo file — the one on the site is cut from their announcement video.
+7. Where form submissions should be delivered.
 
 ## Confirm with the church
 
@@ -132,5 +134,4 @@ and the `X-Robots-Tag` header, and fixes canonicals and JSON-LD in one move. **D
 demo-tracking lines in `src/app/layout.tsx`** (the comment and the `demo.js` script) when the
 church pays or goes live.
 
-The contact and prayer forms post to `/api/form`, which needs `FORM_WEBHOOK_URL` (a Slack or
-Teams incoming webhook) set in Vercel. Until it is set the forms tell people to call instead.
+See "Forms" above for `FORM_WEBHOOK_URL`.

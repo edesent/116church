@@ -1,11 +1,12 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
+import { forms, type FormDef } from "@/lib/forms";
 import { church } from "@/lib/site";
 
 /**
- * One endpoint for every form on the site: prayer requests and contact.
- * Add a kind (e.g. "pantry", "ride") by writing another *Message() function
- * below and a branch in POST.
+ * One endpoint for every form on the site. The forms themselves (fields,
+ * labels, options) are described in src/lib/forms.ts; add one there and it
+ * works here with no change.
  *
  * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
  * they reach the pastor's phone in seconds. Until that is set the endpoint
@@ -66,59 +67,59 @@ const clean = (v: unknown, max = 2000) =>
 
 const hasLink = (s: string) => /(https?:\/\/|www\.|\.(com|net|ru|xyz|top)\b)/i.test(s);
 // A "phone or email" answer: an email address is fine, a URL is not.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const badContact = (s: string) => /(https?:\/\/|www\.)/i.test(s) || (/\.(com|net|ru|xyz|top)\b/i.test(s) && !s.includes("@"));
 const okEmail = (s: string) => !s || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 const fake = () => NextResponse.json({ ok: true });
 
 type Body = Record<string, unknown>;
 
-function prayerMessage(b: Body) {
-  const request = clean(b.request, 3000);
-  const name = clean(b.name, 80);
-  const contact = clean(b.contact, 120);
-  const confidential = b.confidential === true || b.confidential === "on";
-  const wantsCall = b.wantsCall === true || b.wantsCall === "on";
-  if (!request) return { error: "Please tell us what we can pray about." };
-  if ([request, name].some(hasLink) || badContact(contact)) return { spam: true };
-  if (wantsCall && !contact) return { error: "Leave a phone number or email so we can reach you." };
-  return {
-    text: [
-      `*🙏 Prayer request — ${church.short} website*`,
-      confidential && "_Pastor only — please keep confidential_",
-      `>${request.replace(/\n/g, "\n>")}`,
-      name && `*Name:* ${name}`,
-      contact && `*Contact:* ${contact}`,
-      wantsCall && "📞 *Would like someone to call*",
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  };
-}
+/**
+ * Builds the message from the form's own field list in lib/forms.ts. Only
+ * listed fields are read (so nothing extra can be smuggled in), and for
+ * "checks"/"choice" only the listed options are accepted.
+ */
+function buildMessage(def: FormDef, b: Body) {
+  const out: string[] = [`*${def.subject} — ${church.short} website*`];
+  const values: Record<string, string> = {};
 
-function contactMessage(b: Body) {
-  const name = clean(b.name, 80);
-  const email = clean(b.email, 120);
-  const phone = clean(b.phone, 40);
-  const topic = clean(b.topic, 60);
-  const message = clean(b.message, 4000);
-  if (name.split(/\s+/).filter(Boolean).length < 2)
-    return { error: "Please give your first and last name." };
-  if (!message) return { error: "Please write a message." };
-  if (!email && !phone) return { error: "Leave an email or phone so we can reply." };
-  if (!okEmail(email)) return { error: "That email address does not look right." };
-  if ([name, message, topic].some(hasLink)) return { spam: true };
-  return {
-    text: [
-      `*New message — ${church.short} website*`,
-      `*Name:* ${name}`,
-      email && `*Email:* ${email}`,
-      phone && `*Phone:* ${phone}`,
-      topic && `*About:* ${topic}`,
-    ]
-      .filter(Boolean)
-      .concat("", message)
-      .join("\n"),
-  };
+  for (const f of def.fields) {
+    const raw = b[f.name];
+    let v = "";
+    if (f.type === "checks") {
+      const picked = (Array.isArray(raw) ? raw : [raw]).filter((x): x is string => typeof x === "string");
+      v = picked.filter((x) => f.options?.includes(x)).join(", ");
+    } else if (f.type === "choice") {
+      v = typeof raw === "string" && f.options?.includes(raw) ? raw : "";
+    } else if (f.type === "yesno") {
+      v = raw === "Yes" || raw === "No" ? raw : "";
+    } else if (f.type === "consent") {
+      v = raw === "on" || raw === true ? "Yes" : "";
+    } else {
+      v = clean(raw, f.type === "long" ? 3000 : 140);
+    }
+    if (f.required && !v) return { error: `Please fill in “${f.label.replace(/ \(.*\)$/, "")}”.` };
+    if (f.type === "email" && !okEmail(v)) return { error: "That email address does not look right." };
+    if ((f.type === "text" || f.type === "long") && hasLink(v)) return { spam: true };
+    if (f.type === "tel" && v && v.replace(/\D/g, "").length < 10) return { error: "That phone number looks too short." };
+    values[f.name] = v;
+    if (!v) continue;
+    out.push(f.type === "long" ? `*${f.label}*\n>${v.replace(/\n/g, "\n>")}` : `*${f.label}* ${v}`);
+  }
+
+  if (!def.anonymous) {
+    if ((values.name || "").split(/\s+/).filter(Boolean).length < 2 && def.fields.some((f) => f.name === "name" && /full|first/i.test(f.label)))
+      return { error: "Please give your first and last name." };
+    if (!values.email && !values.phone) return { error: "Leave an email or phone number so we can reach you." };
+  }
+  if (values.contactMe === "Yes" && !values.email)
+    return { error: "Leave an email address so someone can contact you." };
+  if (values.textOk && !values.phone) return { error: "Add a mobile number to receive text updates." };
+  if (values.emailOk && !values.email) return { error: "Add an email address to receive email updates." };
+  if ("emailOk" in values && !values.emailOk && !values.textOk)
+    return { error: "Tick email, text or both so we know how to reach you." };
+
+  return { text: out.join("\n") };
 }
 
 export async function POST(request: Request) {
@@ -138,12 +139,8 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(`${body.kind}:${ip}`)) return fake();
 
-  const built =
-    body.kind === "prayer"
-      ? prayerMessage(body)
-      : body.kind === "contact"
-        ? contactMessage(body)
-        : null;
+  const def = typeof body.kind === "string" && Object.hasOwn(forms, body.kind) ? (forms as Record<string, FormDef>)[body.kind] : null;
+  const built = def ? buildMessage(def, body) : null;
   if (!built) return NextResponse.json({ error: "Unknown form." }, { status: 400 });
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
@@ -153,7 +150,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Our online form isn’t connected yet. Please call the church — we’d love to hear from you.",
+          "Our online form isn’t connected yet. Please message us on Facebook or call — we’d love to hear from you.",
       },
       { status: 503 },
     );
@@ -168,7 +165,7 @@ export async function POST(request: Request) {
     if (!res.ok) throw new Error(String(res.status));
   } catch {
     return NextResponse.json(
-      { error: "We couldn’t send that just now. Please call the church instead." },
+      { error: "We couldn’t send that just now. Please message us on Facebook or call instead." },
       { status: 502 },
     );
   }

@@ -46,8 +46,14 @@ export const church = {
   phoneB64: "OTE5NDgyMTg5MA==",
   /** No street address is published anywhere yet, so there is no map. */
   mapsUrl: "",
+  /** The official ministry email. Blank until the church provides it; it is never printed raw, only used for a "send us an email" button. */
+  email: "",
+  /** The GroupMe invitation link. Blank until the church provides it; the button asks for an invite meanwhile. */
+  groupme: "",
   facebook: "https://www.facebook.com/116Holiness",
   youtube: "https://youtube.com/@remnant116",
+  /** Where the podcast lives today: the Podcasts tab of their YouTube channel. Swap for Spotify/Apple if that changes. */
+  podcast: "https://youtube.com/@remnant116/podcasts",
   instagram: "https://www.instagram.com/116.holiness",
   tiktok: "https://www.tiktok.com/@116.holiness",
   /** From their Facebook intro: "Affiliate of Open Arms- Eagle Lake,TX". */
@@ -69,7 +75,7 @@ export const socials: { id: "facebook" | "instagram" | "tiktok" | "youtube"; lab
   { id: "facebook", label: "Facebook", handle: "116Holiness", href: church.facebook, what: "Bible Study dates and the online link" },
   { id: "instagram", label: "Instagram", handle: "@116.holiness", href: church.instagram, what: "Reels, baptisms and invitations" },
   { id: "tiktok", label: "TikTok", handle: "@116.holiness", href: church.tiktok, what: "Clips from Saturday night" },
-  { id: "youtube", label: "YouTube", handle: "@116Holiness", href: church.youtube, what: "The Remnant 116 podcast" },
+  { id: "youtube", label: "YouTube", handle: "@116Holiness", href: church.youtube, what: "Teachings, clips and the podcast" },
 ];
 
 /**
@@ -230,6 +236,12 @@ export type SpecialEvent = {
   endsOn: string;
   /** Shown instead of a time. Leave out when `time24` is set. */
   when?: string;
+  /** Where it meets, e.g. "Henderson, NC" or a street address once there is one. */
+  where?: string;
+  /** A flyer image in public/photos, e.g. "/photos/coat-drive.jpg". Optional. */
+  flyer?: string;
+  /** The small label on the Scoop card: "Bible Study", "Outreach", "Worship & Prayer", "Announcement". */
+  tag?: string;
   time24?: string;
   summary: string;
   href?: string;
@@ -242,10 +254,69 @@ export const events: SpecialEvent[] = [
     start: "2026-12-05",
     endsOn: "2026-12-05",
     time24: "18:00",
+    where: "Henderson, NC · in person and online",
+    tag: "Bible Study",
     summary: gathering.invitation,
-    href: "/visit",
+    href: "/gather",
   },
 ];
+
+/**
+ * 1:16 Impact outreach initiatives. Each one becomes a card on the Impact page
+ * and on the Scoop. Leave `date`, `where` and `needs` empty until they are set;
+ * the card says "to be announced" instead of guessing.
+ */
+export type Initiative = {
+  id: string;
+  name: string;
+  line: string;
+  description: string;
+  date: string;
+  time: string;
+  where: string;
+  needs: string[];
+  ways: string[];
+  flyer: string;
+  /** Set to true once it is finished; it moves to "See the Impact". */
+  done?: boolean;
+};
+
+export const initiatives: Initiative[] = [
+  {
+    id: "coat-drive",
+    name: "Cover the Community Coat Drive",
+    line: "Help us keep our community warm this season.",
+    description:
+      "Through this initiative, we aim to collect and distribute coats to individuals and families in need throughout our community.",
+    date: "",
+    time: "",
+    where: "",
+    needs: ["New or gently used coats, all sizes"],
+    ways: ["Donate a coat", "Volunteer to collect and distribute", "Spread the word"],
+    flyer: "",
+  },
+];
+
+/**
+ * Meet Our Founders. Names, titles, bios and professional photos are coming
+ * from the church; until then each slot shows a "coming soon" frame. Put photos
+ * in public/photos and fill in the fields — nothing else needs to change.
+ */
+export const founders = {
+  togetherPhoto: "",
+  intro: "",
+  people: [
+    { name: "", title: "", photo: "", bio: "" },
+    { name: "", title: "", photo: "", bio: "" },
+  ],
+};
+
+/**
+ * Downloadable resources on The Highway (study guides, reading plans, prayer
+ * guides…). Put the PDF in public/resources and add a line:
+ *   { title: "21-Day Prayer Guide", kind: "Prayer guide", file: "/resources/prayer-guide.pdf" }
+ */
+export const resources: { title: string; kind: string; file: string }[] = [];
 
 /**
  * Online giving. Both links were checked on 3 December 2026 and both open.
@@ -257,6 +328,8 @@ export const giving = {
   label: "Give with Cash App",
   /** Their Cash App handle, shown as text so people can find it in the app. */
   tag: "$116Holiness",
+  /** Their official Tithe.ly giving page. Blank until the church provides it; the card-giving link below stands in. */
+  tithely: "",
   card: {
     label: "Give by card",
     url: "https://checkout.square.site/merchant/MLEZD63K3G419/checkout/QI6FJMO2C4IGNGTIKULI734H",
@@ -264,11 +337,13 @@ export const giving = {
   },
 };
 
-/** Keep labels short: long uppercase labels wrap and break the header on phones. */
+/** The menu, in the church's own order. `short` is used where space is tight. */
 export const nav: { href: string; label: string; short: string }[] = [
-  { href: "/visit", label: "Bible Study", short: "Study" },
-  { href: "/watch", label: "Watch", short: "Watch" },
-  { href: "/about", label: "About", short: "About" },
+  { href: "/who-we-are", label: "Who We Are", short: "Who We Are" },
+  { href: "/gather", label: "Gather With Us", short: "Gather" },
+  { href: "/foundation", label: "1:16 Foundation", short: "Foundation" },
+  { href: "/impact", label: "1:16 Impact", short: "Impact" },
+  { href: "/highway", label: "The Highway", short: "The Highway" },
   { href: "/give", label: "Give", short: "Give" },
-  { href: "/contact", label: "Contact", short: "Contact" },
+  { href: "/connect", label: "Connect", short: "Connect" },
 ];

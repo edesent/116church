@@ -25,8 +25,13 @@ const nextConfig: NextConfig = {
     return [
       { source: "/giving", destination: "/give", permanent: true },
       { source: "/donate", destination: "/give", permanent: true },
-      { source: "/services", destination: "/visit", permanent: true },
-      { source: "/bible-study", destination: "/visit", permanent: true },
+      { source: "/services", destination: "/gather", permanent: false },
+      { source: "/bible-study", destination: "/gather", permanent: false },
+      // The first version of this site used these names.
+      { source: "/visit", destination: "/gather", permanent: false },
+      { source: "/about", destination: "/who-we-are", permanent: false },
+      { source: "/watch", destination: "/highway", permanent: false },
+      { source: "/contact", destination: "/connect", permanent: false },
     ];
   },
 };

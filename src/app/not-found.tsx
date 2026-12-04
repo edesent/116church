@@ -13,7 +13,7 @@ export default function NotFound() {
         <Link href="/" className="btn btn-flame text-sm">
           Back to the start
         </Link>
-        <Link href="/visit" className="btn btn-ghost text-sm">
+        <Link href="/gather" className="btn btn-ghost text-sm">
           Bible Study
         </Link>
       </div>

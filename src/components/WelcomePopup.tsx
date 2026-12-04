@@ -86,7 +86,7 @@ export default function WelcomePopup() {
                 Bible study.
               </p>
               <div className="mt-7 flex flex-col gap-3">
-                <Link href="/visit" className="btn btn-flame text-sm" onClick={() => setOpen(false)}>
+                <Link href="/gather" className="btn btn-flame text-sm" onClick={() => setOpen(false)}>
                   Plan your visit
                 </Link>
                 <a

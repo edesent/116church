@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type FormKind = "prayer" | "contact";
+import type { FormKind } from "@/lib/forms";
 
 /** Fetches a signed load-time token and posts a form to /api/form. */
 export function useForm(kind: FormKind) {
@@ -29,13 +29,13 @@ export function useForm(kind: FormKind) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          setError(data.error || "Something went wrong. Please call the church.");
+          setError(data.error || "Something went wrong. Please message us on Facebook or call.");
           setStatus("error");
           return;
         }
         setStatus("sent");
       } catch {
-        setError("We couldn’t reach the server. Please call the church.");
+        setError("We couldn’t reach the server. Please message us on Facebook or call.");
         setStatus("error");
       }
     },
