@@ -147,7 +147,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Photo
             src="/photos/community-serving.jpg"
-            alt="Volunteers unloading boxes of food from a truck together"
+            alt="1:16 Church volunteers loading supplies together"
             focus="50% 35%"
           />
           <div data-reveal="0">
