@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StayConnected } from "@/components/Blocks";
 import InterestForm from "@/components/InterestForm";
 import { Cards, Head, Kicker, PageHero, Photo, Section } from "@/components/ui";
-import { buildingToward, lines, ministryAreas, visionPartners } from "@/lib/content";
+import { buildingToward, lines, visionPartners } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "1:16 Foundation",
