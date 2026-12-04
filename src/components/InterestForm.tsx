@@ -87,9 +87,35 @@ function FieldInput({ f, form }: { f: Field; form: string }) {
     </span>
   );
 
-  if (f.type === "checks" || f.type === "choice" || f.type === "yesno") {
+  if (f.type === "checks") {
+    return (
+      <label className="block" htmlFor={`${form}-${f.name}`}>
+        <span className="mb-1.5 block text-sm text-ink/80">
+          {f.label}
+          {f.required ? <span className="text-flame-bright"> *</span> : null}
+        </span>
+        {f.hint ? <p className="-mt-1 mb-2 text-xs text-dim">{f.hint}</p> : null}
+        <select
+          id={`${form}-${f.name}`}
+          name={f.name}
+          multiple
+          required={f.required}
+          size={Math.min(5, (f.options ?? []).length || 1)}
+          className="field h-auto py-2"
+        >
+          {(f.options ?? []).map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+        <span className="mt-1.5 block text-xs text-dim">Hold Ctrl (⌘ on Mac) to choose more than one.</span>
+      </label>
+    );
+  }
+
+  if (f.type === "choice" || f.type === "yesno") {
     const options = f.type === "yesno" ? ["Yes", "No"] : (f.options ?? []);
-    const kind = f.type === "checks" ? "checkbox" : "radio";
     return (
       <fieldset>
         <legend className="mb-2 block text-sm text-ink/80">{f.label}</legend>
@@ -97,7 +123,7 @@ function FieldInput({ f, form }: { f: Field; form: string }) {
         <div className={f.type === "yesno" ? "flex gap-2.5" : "flex flex-wrap gap-2.5"}>
           {options.map((o) => (
             <label key={o} className="chip">
-              <input type={kind} name={f.name} value={o} className="peer sr-only" />
+              <input type="radio" name={f.name} value={o} className="peer sr-only" />
               <span>{o}</span>
             </label>
           ))}
