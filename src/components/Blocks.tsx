@@ -73,27 +73,6 @@ export function Founders({ full }: { full?: boolean }) {
           ) : null}
         </div>
       </div>
-
-      {full ? (
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          {founders.people.map((p, i) => (
-            <div key={i} className="grid gap-5 sm:grid-cols-[minmax(0,11rem)_1fr] sm:items-start" data-reveal={i}>
-              {p.photo ? (
-                <Image src={p.photo} alt={p.name} width={600} height={750} className="aspect-[4/5] w-full object-cover" />
-              ) : (
-                <Frame tall label="Portrait coming soon" />
-              )}
-              <div>
-                <p className="display text-3xl text-bone">{p.name || (ready ? "" : "Name and title")}</p>
-                {p.title ? <p className="carved mt-2 text-[0.62rem] text-flame-bright">{p.title}</p> : null}
-                <p className="mt-4 leading-relaxed text-dim">
-                  {p.bio || "Leadership bio, calling to ministry and heart for the community — to be provided."}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }
