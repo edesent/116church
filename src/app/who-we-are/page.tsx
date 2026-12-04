@@ -3,7 +3,7 @@ import { Founders, Partnership } from "@/components/Blocks";
 import Mile from "@/components/Mile";
 import { Buttons, Cards, Head, Kicker, PageHero, Section } from "@/components/ui";
 import { lines, values } from "@/lib/content";
-import { story, verses } from "@/lib/site";
+import { verses } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Who We Are",
