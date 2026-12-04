@@ -27,9 +27,17 @@ const DASHES = Array.from({ length: 14 }, (_, i) => {
   return { y, h, w };
 });
 
-/** A single flame, tip up, in a 100 x 160 box with its foot at (50,160). */
-const FLAME =
-  "M50 160 C18 142 4 112 13 84 C20 61 37 53 41 35 C44 21 38 10 50 0 C55 18 67 28 75 44 C88 68 95 97 86 119 C79 137 65 151 50 160 Z";
+/**
+ * Three uneven flame tongues, each in a 100 x 160 box with its foot at
+ * (50,160). Alternating the silhouettes keeps the shoulders from reading as a
+ * row of repeated leaves and gives them the wispy, electric look of the
+ * ministry's own blue-flame artwork.
+ */
+const FLAMES = [
+  "M50 160 C19 149 4 124 11 96 C16 76 32 66 37 49 C42 32 33 18 45 2 C49 23 62 31 66 49 C70 68 61 82 70 98 C80 116 94 121 87 139 C81 153 65 160 50 160 Z",
+  "M50 160 C20 151 7 127 12 101 C16 81 31 70 29 52 C27 36 19 25 28 8 C38 23 45 36 49 53 C55 35 65 19 77 4 C77 27 70 42 76 60 C82 78 96 94 90 119 C85 142 69 156 50 160 Z",
+  "M50 160 C23 151 8 130 13 105 C17 85 31 76 37 59 C43 40 38 25 53 6 C54 27 67 37 71 57 C74 75 65 88 74 103 C84 119 92 128 85 142 C78 154 64 160 50 160 Z",
+];
 
 /**
  * Where the flames stand: a wall down each shoulder, small and dim in the
@@ -48,6 +56,7 @@ export default function Highway({ uid, className = "" }: { uid: string; classNam
     const w = 14 + 108 * scale;
     return [-1, 1].map((side) => ({
       key: `${i}${side}`,
+      d: FLAMES[(i + (side === 1 ? 1 : 0)) % FLAMES.length],
       x: VX + side * (hw + w * 0.52),
       y: y + 2,
       w,
@@ -78,11 +87,11 @@ export default function Highway({ uid, className = "" }: { uid: string; classNam
           <stop offset="1" stopColor="#080d1a" />
         </linearGradient>
         <linearGradient id={`${uid}-flame`} x1="0" y1="1" x2="0.1" y2="0">
-          <stop offset="0" stopColor="#031343" />
-          <stop offset="0.3" stopColor="#1055d8" />
-          <stop offset="0.68" stopColor="#4ab6fb" />
-          <stop offset="0.94" stopColor="#a9e4ff" />
-          <stop offset="1" stopColor="#e8f8ff" />
+          <stop offset="0" stopColor="#020a2b" />
+          <stop offset="0.25" stopColor="#032eaa" />
+          <stop offset="0.58" stopColor="#087eff" />
+          <stop offset="0.84" stopColor="#18d8ff" />
+          <stop offset="1" stopColor="#dffaff" />
         </linearGradient>
         <radialGradient id={`${uid}-vanish`} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
@@ -110,6 +119,18 @@ export default function Highway({ uid, className = "" }: { uid: string; classNam
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        <filter id={`${uid}-flame-glow`} x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="5.5" result="wide" />
+          <feColorMatrix
+            in="wide"
+            values="0 0 0 0 0.02  0 0 0 0 0.48  0 0 0 0 1  0 0 0 1 0"
+            result="blue"
+          />
+          <feMerge>
+            <feMergeNode in="blue" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
       <rect x="0" y="0" width={W} height={H} fill={`url(#${uid}-sky)`} />
@@ -128,29 +149,33 @@ export default function Highway({ uid, className = "" }: { uid: string; classNam
         {flames.map((f) => (
           <path
             key={`s${f.key}`}
-            d={FLAME}
+            d={f.d}
             fill={`url(#${uid}-flame)`}
             opacity={f.o}
             transform={`translate(${f.x - f.w / 2} ${f.y - f.h}) scale(${f.w / 100} ${f.h / 160})`}
           />
         ))}
       </g>
-      {flames.map((f) => (
-        <path
-          key={`h${f.key}`}
-          d={FLAME}
-          fill={`url(#${uid}-flame)`}
-          opacity={f.o * 0.78}
-          transform={`translate(${f.x - f.w / 2} ${f.y - f.h}) scale(${f.w / 100} ${f.h / 160})`}
-        />
-      ))}
+      <g filter={`url(#${uid}-flame-glow)`}>
+        {flames.map((f) => (
+          <path
+            key={`h${f.key}`}
+            d={f.d}
+            fill={`url(#${uid}-flame)`}
+            stroke="#1cc8ff"
+            strokeWidth="1.4"
+            opacity={f.o * 0.9}
+            transform={`translate(${f.x - f.w / 2} ${f.y - f.h}) scale(${f.w / 100} ${f.h / 160})`}
+          />
+        ))}
+      </g>
       {/* the white-hot core of each tongue, so they read as fire and not leaves */}
       {flames.map((f) => (
         <path
           key={`c${f.key}`}
-          d={FLAME}
+          d={f.d}
           fill={`url(#${uid}-core)`}
-          opacity={f.o * 0.62}
+          opacity={f.o * 0.52}
           transform={`translate(${f.x - f.w * 0.5 + f.w * 0.27} ${f.y - f.h * 0.6}) scale(${(f.w * 0.46) / 100} ${(f.h * 0.6) / 160})`}
         />
       ))}
