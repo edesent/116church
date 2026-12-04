@@ -108,13 +108,6 @@ export default function TheHighway() {
           ))}
         </div>
 
-        <div className="panel mt-6 grid gap-6 px-7 py-9 sm:px-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12" data-reveal="0">
-          <div>
-            <Kicker>Monday Manna · {fmtDay(manna.date, { month: "long", day: "numeric" })}</Kicker>
-            <p className="display lit mt-3 max-w-sm text-4xl">{manna.title}</p>
-          </div>
-          <p className="scripture text-xl leading-relaxed text-bone sm:text-2xl">{manna.text}</p>
-        </div>
       </Section>
 
       {/* 3 · Equipped for the Journey */}
