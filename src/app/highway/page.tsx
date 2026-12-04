@@ -4,8 +4,7 @@ import { StayConnected } from "@/components/Blocks";
 import InterestForm from "@/components/InterestForm";
 import { Head, Kicker, PageHero, Section, Ticks } from "@/components/ui";
 import { resourceKinds } from "@/lib/content";
-import { church, manna, media, resources } from "@/lib/site";
-import { fmtDay } from "@/lib/schedule";
+import { church, media, resources } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "The Highway",
