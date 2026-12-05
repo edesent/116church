@@ -13,7 +13,7 @@
  * purpose — see "Confirm with the church" in README.md.
  */
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://116church.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://holy116.org";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
