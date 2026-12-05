@@ -28,6 +28,9 @@ export default function TheHighway() {
       title: "Watch on YouTube",
       art: "/photos/youtube-watch-listen-grow.jpg",
       alt: "1:16 Church — Watch. Listen. Grow. on YouTube",
+      artWidth: 800,
+      artHeight: 866,
+      artClass: "aspect-[400/433] object-contain",
       body: <Ticks items={youtubeList} cols={2} />,
       intro: "Connect with us on YouTube to access:",
       href: church.youtube,
@@ -38,6 +41,9 @@ export default function TheHighway() {
       title: "Conversations beyond the gathering.",
       art: media.episodes[0].poster,
       alt: "The 1:16 podcast",
+      artWidth: 1280,
+      artHeight: 430,
+      artClass: "aspect-video object-cover",
       body: null,
       intro:
         "Tune in for meaningful conversations surrounding faith, holiness, spiritual growth, biblical truth and navigating everyday life as a believer.",
@@ -86,10 +92,10 @@ export default function TheHighway() {
                 <Image
                   src={c.art}
                   alt={c.alt}
-                  width={1280}
-                  height={720}
+                  width={c.artWidth}
+                  height={c.artHeight}
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  className={`${c.artClass} w-full transition duration-700 group-hover:scale-[1.03]`}
                 />
               </a>
               <div className="flex flex-1 flex-col px-7 py-8 sm:px-9">
