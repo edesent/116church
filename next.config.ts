@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://116church.elijahdesent.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://holy116.org";
 const isDemo = /(\.dfd\.llc|\.vercel\.app|\.elijahdesent\.com)$/.test(new URL(siteUrl).hostname);
 
 const nextConfig: NextConfig = {
